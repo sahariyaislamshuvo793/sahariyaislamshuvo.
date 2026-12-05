@@ -435,3 +435,163 @@
               >
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                   <path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.7
+
+
+                    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shuvo | Login</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:grid;place-items:center;
+ background:linear-gradient(135deg,#080d1c,#17213d);
+ font-family:Arial,sans-serif;color:white;padding:20px
+}
+.card{
+ width:100%;max-width:420px;padding:32px;
+ background:#151e32;border:1px solid #34415e;
+ border-radius:22px;box-shadow:0 20px 60px #0008
+}
+h1{text-align:center;margin-bottom:8px}
+p{text-align:center;color:#aab6cc}
+input,button{
+ width:100%;padding:14px;margin-top:13px;
+ border-radius:10px;font-size:15px
+}
+input{background:#0c1425;color:white;border:1px solid #43516d}
+button{border:0;background:#637cff;color:white;font-weight:bold;cursor:pointer}
+.google{background:#fff;color:#222}
+.link{text-align:center;color:#8da4ff;cursor:pointer;margin-top:20px}
+#dashboard{display:none}
+#message{text-align:center;color:#ffb2b2;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="card">
+ <div id="auth">
+  <h1 id="heading">Welcome Back</h1>
+  <p id="subtitle">Login to Shuvo's Website</p>
+
+  <input id="name" placeholder="Full Name" style="display:none">
+  <input id="email" type="email" placeholder="Email Address">
+  <input id="password" type="password" placeholder="Password">
+
+  <button id="mainBtn" onclick="submitAuth()">Login</button>
+  <button class="google" onclick="googleLogin()">Continue with Google</button>
+
+  <div class="link" onclick="toggleMode()" id="switch">
+   Don't have an account? Sign Up
+  </div>
+  <div class="link" onclick="forgotPassword()">Forgot Password?</div>
+  <div id="message"></div>
+ </div>
+
+ <div id="dashboard">
+  <h1>Welcome!</h1>
+  <p id="userInfo"></p>
+  <button onclick="logout()">Logout</button>
+ </div>
+</div>
+
+<script>
+const firebaseConfig = {
+ apiKey: "AIzaSyCEA1gWBkFijQKYmN_wxO--jU0GT91WPNg",
+ authDomain: "my-account-2c8df.firebaseapp.com",
+ projectId: "my-account-2c8df",
+ storageBucket: "my-account-2c8df.firebasestorage.app",
+ messagingSenderId: "306211396471",
+ appId: "1:306211396471:web:9668cb237d4e0a0c99df72",
+ measurementId: "G-WKP4MXQDKR"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+let signup = false;
+
+function toggleMode(){
+ signup = !signup;
+ document.getElementById("name").style.display =
+  signup ? "block" : "none";
+ document.getElementById("heading").innerText =
+  signup ? "Create Account" : "Welcome Back";
+ document.getElementById("subtitle").innerText =
+  signup ? "Join Shuvo's Website" : "Login to Shuvo's Website";
+ document.getElementById("mainBtn").innerText =
+  signup ? "Create Account" : "Login";
+ document.getElementById("switch").innerText =
+  signup ? "Already have an account? Login" :
+  "Don't have an account? Sign Up";
+ showMessage("");
+}
+
+function showMessage(msg){
+ document.getElementById("message").innerText = msg;
+}
+
+async function submitAuth(){
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+ const name = document.getElementById("name").value.trim();
+
+ try{
+  if(!email || !password) throw new Error("Email and password required");
+  if(signup){
+   if(!name) throw new Error("Enter your name");
+   const result = await auth.createUserWithEmailAndPassword(email,password);
+   await result.user.updateProfile({displayName:name});
+  }else{
+   await auth.signInWithEmailAndPassword(email,password);
+  }
+ }catch(error){
+  showMessage(error.message);
+ }
+}
+
+async function googleLogin(){
+ try{
+  const provider = new firebase.auth.GoogleAuthProvider();
+  await auth.signInWithRedirect(provider);
+ }catch(error){
+  showMessage(error.message);
+ }
+}
+
+async function forgotPassword(){
+ const email = document.getElementById("email").value.trim();
+ if(!email) return showMessage("Enter your email first");
+ try{
+  await auth.sendPasswordResetEmail(email);
+  showMessage("Password reset email sent!");
+ }catch(error){
+  showMessage(error.message);
+ }
+}
+
+async function logout(){
+ await auth.signOut();
+}
+
+auth.getRedirectResult().catch(error=>showMessage(error.message));
+
+auth.onAuthStateChanged(user=>{
+ if(user){
+  document.getElementById("auth").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+  document.getElementById("userInfo").innerText =
+   (user.displayName || "User") + "\n" + user.email;
+ }else{
+  document.getElementById("auth").style.display="block";
+  document.getElementById("dashboard").style.display="none";
+ }
+});
+</script>
+</body>
+                  </html>
+                    
