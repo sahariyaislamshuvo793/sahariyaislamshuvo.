@@ -1,13 +1,12 @@
-```html
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sahariya islam shuvo — Portfolio</title>
-  <meta name="description" content="Personal portfolio of Sahariya islam shuvo — Field & Market Researcher, Web Developer, and Explorer across 41 districts of Bangladesh." />
+  <meta name="description" content="Portfolio of Sahariya islam shuvo — Field & Market Researcher, Web Developer, and Traveler across 41 districts of Bangladesh." />
 
-  <!-- Editorial Serif (Cormorant Garamond) + Clean Sans (Plus Jakarta Sans) + Bangla (Hind Siliguri) -->
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif), Plus Jakarta Sans (Clean UI), Hind Siliguri (Bangla) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -26,11 +25,9 @@
           },
           colors: {
             charcoal: '#121212',
-            charcoalElevated: '#1A1A1A',
-            warmPaper: '#F6F5F0',
-            warmSurface: '#EFECE4',
             terracotta: '#E85D26',
             terracottaDeep: '#C94B1A',
+            warmPaper: '#F6F5F0',
           },
         },
       },
@@ -39,18 +36,18 @@
 
   <style>
     /* =====================================================================
-       EDITORIAL BESPOKE DESIGN TOKENS (WARM CHARCOAL & PAPER + TERRACOTTA)
+       EDITORIAL DESIGN TOKENS (WARM CHARCOAL #121212 & WARM PAPER #F6F5F0)
     ===================================================================== */
     :root {
       --bg-primary: #121212;
       --bg-secondary: #181818;
-      --bg-card: #1B1B1B;
+      --bg-card: #1A1A1A;
       --bg-card-hover: #212121;
-      --border-hairline: rgba(246, 245, 240, 0.11);
-      --border-strong: rgba(246, 245, 240, 0.24);
+      --border-hairline: rgba(246, 245, 240, 0.12);
+      --border-strong: rgba(246, 245, 240, 0.25);
       --text-primary: #F5F4EF;
-      --text-secondary: #B9B5AC;
-      --text-muted: #827E75;
+      --text-secondary: #BAB6AC;
+      --text-muted: #848077;
       --accent: #E85D26;
       --accent-soft: rgba(232, 93, 38, 0.14);
       --watermark-color: rgba(255, 255, 255, 0.025);
@@ -61,13 +58,13 @@
       --bg-secondary: #EFECE4;
       --bg-card: #FAF9F5;
       --bg-card-hover: #FFFFFF;
-      --border-hairline: rgba(24, 24, 24, 0.11);
-      --border-strong: rgba(24, 24, 24, 0.25);
+      --border-hairline: rgba(24, 24, 24, 0.12);
+      --border-strong: rgba(24, 24, 24, 0.26);
       --text-primary: #181818;
       --text-secondary: #4D4A44;
-      --text-muted: #7C786F;
+      --text-muted: #7B776E;
       --accent: #D9531E;
-      --accent-soft: rgba(217, 83, 30, 0.1);
+      --accent-soft: rgba(217, 83, 30, 0.11);
       --watermark-color: rgba(24, 24, 24, 0.03);
     }
 
@@ -85,8 +82,7 @@
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    html[lang="bn"] body,
-    .font-bn {
+    html[lang="bn"] body {
       font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
     }
 
@@ -116,7 +112,7 @@
     .hairline-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-hairline);
-      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, opacity 0.55s ease;
     }
 
     .hairline-card:hover {
@@ -153,12 +149,12 @@
       background-color: var(--accent-soft);
     }
 
-    /* Subtle Hero Watermark Text (inspired by Image 1) */
+    /* Subtle Hero Watermark */
     .hero-watermark {
       position: absolute;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 600;
-      font-size: clamp(4.5rem, 13vw, 11rem);
+      font-size: clamp(4.2rem, 12vw, 10.5rem);
       line-height: 0.92;
       color: var(--watermark-color);
       pointer-events: none;
@@ -167,47 +163,35 @@
       z-index: 0;
     }
 
-    /* =====================================================================
-       3D WELCOME ENTRANCE OVERLAY (EDITORIAL CHARCOAL + TERRACOTTA)
-    ===================================================================== */
-    #welcome3DOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--bg-primary);
-      background-image:
-        radial-gradient(circle at 75% 25%, rgba(232, 93, 38, 0.14), transparent 45%),
-        radial-gradient(circle at 20% 80%, rgba(232, 93, 38, 0.08), transparent 40%);
-      perspective: 1300px;
-      overflow: hidden;
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    /* Seamless Portrait Cutout Blending Into Background */
+    .portrait-cutout-wrap {
+      position: relative;
+      background: transparent;
+      -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
     }
 
-    #welcome3DOverlay.dismissed {
+    /* Automatic Reveal Motion */
+    .reveal-item {
       opacity: 0;
-      transform: scale(1.04);
-      visibility: hidden;
-      pointer-events: none;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
-    .stage-3d {
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.15s ease-out;
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .extruded-editorial-3d {
-      transform-style: preserve-3d;
-      text-shadow:
-        0 1px 0 rgba(232, 93, 38, 0.35),
-        0 3px 0 rgba(232, 93, 38, 0.2),
-        0 16px 36px rgba(0, 0, 0, 0.35);
+    /* On computer / desktop screens (>= 1024px), keep all elements automatically visible & smoothly revealed */
+    @media (min-width: 1024px) {
+      .reveal-item {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    /* Right-edge vertical navigation dots (from Image 1) */
+    /* Right-Edge Vertical Section Indicator Dots */
     .side-dot {
       width: 7px;
       height: 7px;
@@ -215,34 +199,11 @@
       background-color: var(--border-strong);
       transition: transform 0.2s ease, background-color 0.2s ease;
     }
+
     .side-dot.active,
     .side-dot:hover {
       background-color: var(--accent);
       transform: scale(1.45);
-    }
-
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--bg-primary);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--border-strong);
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent);
-    }
-
-    @media print {
-      #welcome3DOverlay, header, #sideDotsNav, #whatsappFloat, .no-print {
-        display: none !important;
-      }
-      body {
-        background: #ffffff !important;
-        color: #181818 !important;
-      }
     }
   </style>
 </head>
@@ -250,108 +211,26 @@
 <body class="antialiased selection:bg-[#E85D26]/25 selection:text-[#E85D26]">
 
   <!-- =====================================================================
-       1. 3D WELCOME ENTRANCE OVERLAY
+       1. TOP BAR HEADER
   ====================================================================== -->
-  <div id="welcome3DOverlay" role="dialog" aria-modal="true" aria-labelledby="welcome3DHeading">
-    <!-- Subtle architectural frame lines -->
-    <div class="absolute inset-5 sm:inset-8 border border-[var(--border-hairline)] pointer-events-none"></div>
-
-    <!-- Top controls -->
-    <div class="absolute top-8 left-8 right-8 sm:top-12 sm:left-12 sm:right-12 flex items-center justify-between z-20">
-      <div class="flex items-center gap-2.5 text-xs tracking-[0.2em] uppercase text-[var(--text-muted)]">
-        <span class="w-2 h-2 rounded-full bg-[#E85D26]"></span>
-        <span>PORTFOLIO EDITION</span>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <button
-          type="button"
-          id="welcomeLangBtn"
-          class="px-3.5 py-1.5 border border-[var(--border-strong)] text-xs font-medium tracking-wider hover:border-[#E85D26] transition cursor-pointer"
-        >
-          বাংলা / EN
-        </button>
-        <button
-          type="button"
-          id="skipWelcomeBtn"
-          class="px-3.5 py-1.5 text-xs tracking-widest uppercase text-[var(--text-secondary)] hover:text-[#E85D26] transition cursor-pointer"
-          data-i18n="skip3d"
-        >
-          Skip →
-        </button>
-      </div>
-    </div>
-
-    <!-- Interactive 3D Stage -->
-    <div id="welcomeStage3D" class="stage-3d relative z-10 max-w-4xl mx-auto px-6 text-center">
-      <div class="inline-flex items-center gap-3 mb-5" style="transform: translateZ(30px);">
-        <span class="w-8 h-[1px] bg-[#E85D26]"></span>
-        <span class="micro-kicker text-[#E85D26]" data-i18n="welcomeBadge">Welcome</span>
-        <span class="w-8 h-[1px] bg-[#E85D26]"></span>
-      </div>
-
-      <h1
-        id="welcome3DHeading"
-        class="extruded-editorial-3d editorial-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal leading-[1.06] mb-6"
-        style="transform: translateZ(56px);"
-      >
-        <span class="block text-[var(--text-secondary)] text-xl sm:text-3xl md:text-4xl italic mb-2" id="welcomeLineTop">Welcome to the portfolio of</span>
-        <span class="block text-[var(--text-primary)]" id="welcomeLineMain">Sahariya <em class="italic text-[#E85D26]">&amp;</em> Craft</span>
-      </h1>
-
-      <p
-        class="max-w-xl mx-auto text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed mb-9"
-        style="transform: translateZ(26px);"
-        data-i18n="welcomeSubtitle"
-      >
-        Field &amp; Market Researcher, Web Developer, and Traveler across 41 districts of Bangladesh.
-      </p>
-
-      <div style="transform: translateZ(42px);">
-        <button
-          type="button"
-          id="enterPortfolioBtn"
-          class="btn-terracotta px-8 py-3.5 text-xs sm:text-sm inline-flex items-center gap-3 cursor-pointer"
-        >
-          <span data-i18n="enterPortfolio">Enter Portfolio</span>
-          <span>→</span>
-        </button>
-      </div>
-
-      <!-- Subtle auto-dismiss bar -->
-      <div class="mt-9 max-w-[220px] mx-auto" style="transform: translateZ(18px);">
-        <div class="flex items-center justify-between text-[10px] tracking-widest uppercase text-[var(--text-muted)] mb-1.5">
-          <span data-i18n="autoLaunchLabel">Entering</span>
-          <span id="autoDismissCountdown">6s</span>
-        </div>
-        <div class="w-full h-[2px] bg-[var(--border-hairline)] overflow-hidden">
-          <div id="autoDismissProgress" class="h-full w-full bg-[#E85D26]"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       2. TOP HEADER NAVIGATION (CLEAN, IMAGE 1 INSPIRED)
-  ====================================================================== -->
-  <header class="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-primary)]/90 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-primary)]/92 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
-      <!-- Brand Monogram + Name (No .xyz domain anywhere) -->
-      <a href="#top" class="flex items-center gap-3 group shrink-0">
+      <!-- Brand Monogram + Name -->
+      <a href="#top" class="flex items-center gap-3 shrink-0">
         <div class="w-9 h-9 bg-[#E85D26] text-white flex items-center justify-center font-serif italic font-bold text-lg">
           S
         </div>
         <div class="leading-none">
           <div class="text-xs sm:text-sm font-bold tracking-[0.14em] uppercase" id="headerBrandName">
-            SAHARIYA ISLAM
+            SAHARIYA ISLAM SHUVO
           </div>
           <div class="text-[10px] tracking-[0.22em] uppercase text-[var(--text-muted)] mt-1">
-            SHUVO
+            SAVAR • DHAKA
           </div>
         </div>
       </a>
 
-      <!-- Center Clean Navigation Links (like Image 1) -->
+      <!-- Center Navigation Links -->
       <nav class="hidden lg:flex items-center gap-7 text-xs font-medium tracking-[0.14em] uppercase text-[var(--text-secondary)]">
         <a href="#top" class="hover:text-[#E85D26] transition" data-i18n="navHome">Home</a>
         <a href="#about" class="hover:text-[#E85D26] transition" data-i18n="navAbout">About Me</a>
@@ -361,9 +240,8 @@
         <a href="#gallery" class="hover:text-[#E85D26] transition" data-i18n="navGallery">Gallery</a>
       </nav>
 
-      <!-- Right Controls: Visitor Counter, BN/EN, Dark/Light, CONTACT ME button, Admin -->
+      <!-- Right Utility Controls: Visitor Counter, BN/EN, Dark/Light, Contact Me -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Subtle Visitor Counter -->
         <div
           title="Portfolio Visitors"
           class="hidden md:flex items-center gap-2 px-3 py-1.5 border border-[var(--border-hairline)] text-[11px] tracking-wider uppercase text-[var(--text-muted)]"
@@ -373,7 +251,6 @@
           <span id="visitorCountDisplay" class="text-[var(--text-primary)] font-semibold tabular-nums">1,428</span>
         </div>
 
-        <!-- BN / EN Toggle -->
         <button
           type="button"
           id="langToggleBtn"
@@ -385,7 +262,6 @@
           <span id="langBadgeSecondary">EN</span>
         </button>
 
-        <!-- Dark / Light Theme Toggle -->
         <button
           type="button"
           id="themeToggleBtn"
@@ -401,29 +277,14 @@
           </svg>
         </button>
 
-        <!-- Outlined CONTACT ME button (signature element from Image 1) -->
         <a
-          href="#contact-bottom"
+          href="#contact-info"
           class="hidden sm:inline-block btn-outline-editorial px-4 py-2 text-[11px] font-semibold"
           data-i18n="contactMeHeader"
         >
           Contact Me
         </a>
 
-        <!-- Subtle Admin Trigger -->
-        <button
-          type="button"
-          id="openAdminBtn"
-          aria-label="Open Admin Dashboard"
-          title="Admin Dashboard"
-          class="p-2 border border-[var(--border-hairline)] hover:border-[#E85D26] text-[var(--text-muted)] hover:text-[#E85D26] transition cursor-pointer"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-          </svg>
-        </button>
-
-        <!-- Mobile Menu Button -->
         <button
           type="button"
           id="mobileMenuBtn"
@@ -449,30 +310,128 @@
       <a href="#projects" class="mobile-nav-link block py-1.5 text-xs tracking-[0.16em] uppercase" data-i18n="navProjects">Projects</a>
       <a href="#education" class="mobile-nav-link block py-1.5 text-xs tracking-[0.16em] uppercase" data-i18n="navEducation">Education</a>
       <a href="#gallery" class="mobile-nav-link block py-1.5 text-xs tracking-[0.16em] uppercase" data-i18n="navGallery">Gallery</a>
-      <a href="#contact-bottom" class="mobile-nav-link block py-1.5 text-xs tracking-[0.16em] uppercase text-[#E85D26]" data-i18n="contactMeHeader">Contact Me</a>
+      <a href="#contact-info" class="mobile-nav-link block py-1.5 text-xs tracking-[0.16em] uppercase text-[#E85D26]" data-i18n="contactMeHeader">Contact Me</a>
     </div>
   </header>
 
-  <!-- Right-Edge Vertical Section Dots (inspired by Image 1) -->
-  <nav id="sideDotsNav" aria-label="Section Quick Dots" class="hidden xl:flex flex-col items-center gap-3.5 fixed right-6 top-1/2 -translate-y-1/2 z-30">
+  <!-- Right-Edge Vertical Section Indicator Dots -->
+  <nav id="sideDotsNav" aria-label="Section Indicator Dots" class="hidden xl:flex flex-col items-center gap-3.5 fixed right-6 top-1/2 -translate-y-1/2 z-30">
     <a href="#top" data-section="top" class="side-dot active" title="Hero"></a>
-    <a href="#about" data-section="about" class="side-dot" title="About"></a>
+    <a href="#about" data-section="about" class="side-dot" title="About Me"></a>
     <a href="#skills" data-section="skills" class="side-dot" title="Skills"></a>
     <a href="#projects" data-section="projects" class="side-dot" title="Projects"></a>
     <a href="#education" data-section="education" class="side-dot" title="Education"></a>
-    <a href="#gallery" data-section="gallery" class="side-dot" title="Gallery"></a>
-    <a href="#contact-bottom" data-section="contact-bottom" class="side-dot" title="Contact Info"></a>
+    <a href="#gallery" data-section="gallery" class="side-dot" title="Photo Gallery"></a>
+    <a href="#contact-info" data-section="contact-info" class="side-dot" title="Contact Info"></a>
   </nav>
 
   <main id="top">
     <!-- =====================================================================
-         3. ASYMMETRIC SPLIT-HERO (IMAGE 1 LAYOUT + IMAGE 2 EDITORIAL SERIF)
-         Note: Top/hero has NO Open CV button & NO Facebook/Instagram links as requested.
+         2. HERO SECTION ("Hello, I am Shuvo" + Backgroundless Portrait Cutout)
     ====================================================================== -->
     <section class="relative overflow-hidden border-b border-[var(--border-hairline)]">
-      <!-- Subtle Background Editorial Watermark -->
-      <div class="hero-watermark top-10 left-6 select-none" aria-hidden="true">
-        Creative<br />Portfolio
+      <div class="hero-watermark top-8 left-6 select-none" aria-hidden="true">
+        Sahariya<br />&amp; Craft
       </div>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 lg:
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Left Column: Hero Headline & Summary -->
+          <div class="lg:col-span-7 space-y-6 reveal-item is-visible">
+            <div class="flex items-center gap-3.5">
+              <span class="w-9 h-[1px] bg-[#E85D26]"></span>
+              <span class="micro-kicker text-[#E85D26]" data-i18n="heroKicker">Field Research &amp; Web Craft</span>
+            </div>
+
+            <h1 id="heroHeadline" class="editorial-serif text-4xl sm:text-6xl lg:text-[4.6rem] font-normal leading-[1.05] text-[var(--text-primary)]">
+              Hello, I am <em class="italic text-[#E85D26]">Shuvo</em>
+            </h1>
+
+            <p id="heroSubtitle" class="text-sm sm:text-base text-[var(--text-secondary)] max-w-xl leading-relaxed">
+              I am Sahariya islam shuvo—field &amp; market researcher, web developer, and independent traveler documenting 41 districts of Bangladesh from Savar, Dhaka.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-4">
+              <a
+                href="#projects"
+                class="btn-outline-editorial px-6 py-3.5 text-xs font-semibold inline-flex items-center gap-3"
+              >
+                <span data-i18n="viewPortfolioBtn">View Portfolio</span>
+                <span class="text-[#E85D26]">→</span>
+              </a>
+            </div>
+
+            <!-- Key Highlights -->
+            <div class="pt-8 grid grid-cols-3 gap-4 max-w-lg border-t border-[var(--border-hairline)]">
+              <div>
+                <div class="editorial-serif text-2xl sm:text-3xl font-semibold text-[#E85D26]">41</div>
+                <div class="micro-kicker mt-1" data-i18n="statDistricts">Districts Traveled</div>
+              </div>
+              <div>
+                <div class="editorial-serif text-2xl sm:text-3xl font-semibold">15+</div>
+                <div class="micro-kicker mt-1" data-i18n="statProjects">Web &amp; Field Works</div>
+              </div>
+              <div>
+                <div class="editorial-serif text-2xl sm:text-3xl font-semibold">Savar</div>
+                <div class="micro-kicker mt-1" data-i18n="statBase">Dhaka, BD</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Backgroundless Portrait Cutout + Icon-Only Social Links Below -->
+          <div class="lg:col-span-5 flex flex-col items-center reveal-item is-visible">
+            <div class="portrait-cutout-wrap w-full max-w-[340px] flex flex-col items-center justify-end">
+              <!-- Uploaded Portrait Image (automatically background-removed silently on upload) -->
+              <img
+                id="heroPortraitImg"
+                src=""
+                alt="Sahariya islam shuvo"
+                class="hidden w-full max-h-[400px] object-contain select-none"
+              />
+
+              <!-- Default Backgroundless Cutout -->
+              <div id="heroPortraitCutoutFallback" class="w-full flex items-end justify-center pt-4">
+                <svg viewBox="0 0 280 340" class="w-full max-w-[300px] h-auto" role="img" aria-label="Sahariya islam shuvo Seamless Portrait Cutout">
+                  <defs>
+                    <linearGradient id="cutoutTerracotta" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#E85D26" />
+                      <stop offset="100%" stop-color="#B94113" />
+                    </linearGradient>
+                    <linearGradient id="cutoutFadeBottom" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="url(#cutoutTerracotta)" stop-opacity="1" />
+                      <stop offset="100%" stop-color="url(#cutoutTerracotta)" stop-opacity="0.12" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="140" cy="104" r="39" fill="#E8DDD0" />
+                  <path d="M101 99c3-30 27-43 45-42 22 1 35 16 33 38-10-9-24-12-39-10-14 2-25 7-39 14z" fill="#1D1B19" />
+                  <path d="M105 113c2 21 16 33 35 33s33-12 35-33c-7 12-19 18-35 18s-28-6-35-18z" fill="#2A2623" opacity="0.52" />
+                  <rect x="126" y="138" width="28" height="24" rx="8" fill="#DFD2C3" />
+                  <path d="M46 336c8-68 42-112 94-112s86 44 94 112z" fill="url(#cutoutFadeBottom)" />
+                  <path d="M56 336c10-60 40-98 84-98s74 38 84 98" stroke="#E85D26" stroke-width="2" fill="none" opacity="0.55" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Upload Photo Trigger (auto background removal runs silently without any label text) -->
+            <div class="mt-2 flex items-center justify-center">
+              <label
+                for="heroPhotoFileInput"
+                class="px-3.5 py-1.5 border border-[var(--border-hairline)] hover:border-[#E85D26] text-[11px] tracking-[0.14em] uppercase font-semibold cursor-pointer transition"
+              >
+                <span data-i18n="uploadPhotoBtn">Upload Photo</span>
+              </label>
+              <input type="file" id="heroPhotoFileInput" accept="image/*" class="hidden" />
+            </div>
+
+            <!-- Icon-Only Social Links Directly Below Profile Picture -->
+            <div id="heroSocialIconsBelowPhoto" class="mt-5 flex items-center justify-center gap-4" aria-label="Social Links">
+              <a
+                href="https://www.instagram.com/sahariyashuvo_?"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+                class="w-10 h-10 rounded-full border border-[var(--border-strong)] hover:border-[#E85D26] hover:bg-[#E85D26] hover:text-white flex items-center justify-center transition"
+              >
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.7
