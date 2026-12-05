@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +9,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Three.js for Interactive 3D Geometric Sculptures -->
+  <!-- Three.js for Interactive Spatial Specimen Rendering -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <!-- Lucide Icons -->
@@ -48,11 +48,12 @@
       background-color: #F7F6F2;
       color: #181817;
       background-image:
-        linear-gradient(to right, rgba(24, 24, 23, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(24, 24, 23, 0.03) 1px, transparent 1px),
+        radial-gradient(rgba(24, 24, 23, 0.045) 0.65px, transparent 0.65px),
+        linear-gradient(to right, rgba(24, 24, 23, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 24, 23, 0.028) 1px, transparent 1px),
         linear-gradient(to right, rgba(140, 122, 91, 0.045) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(140, 122, 91, 0.045) 1px, transparent 1px);
-      background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+      background-size: 7px 7px, 28px 28px, 28px 28px, 140px 140px, 140px 140px;
       overflow-x: hidden;
     }
 
@@ -150,16 +151,19 @@
       <!-- Left: 3-Line Menu Trigger + Brand Identity -->
       <div class="flex items-center gap-3.5">
         <button
-          id="openDrawerBtn"
-          aria-label="Open Navigation Drawer"
-          class="p-2.5 rounded-lg border border-ink/20 hover:border-ink bg-white/80 hover:bg-white transition flex flex-col justify-center items-center gap-1.5 group cursor-pointer"
+          id="menuBtn"
+          type="button"
+          aria-label="Open Navigation Menu"
+          aria-expanded="false"
+          aria-controls="navDrawer"
+          class="menu-trigger p-2.5 min-w-[44px] min-h-[44px] rounded-lg border border-ink/25 hover:border-ink bg-white/90 hover:bg-white active:scale-95 transition flex flex-col justify-center items-center gap-1.5 group cursor-pointer select-none"
         >
-          <span class="w-5 h-[1.5px] bg-ink group-hover:w-6 transition-all"></span>
-          <span class="w-3.5 h-[1.5px] bg-brass group-hover:w-6 transition-all self-start"></span>
-          <span class="w-5 h-[1.5px] bg-ink group-hover:w-6 transition-all"></span>
+          <span class="w-5 h-[1.5px] bg-ink group-hover:w-6 transition-all pointer-events-none"></span>
+          <span class="w-3.5 h-[1.5px] bg-brass group-hover:w-6 transition-all self-start ml-[2px] pointer-events-none"></span>
+          <span class="w-5 h-[1.5px] bg-ink group-hover:w-6 transition-all pointer-events-none"></span>
         </button>
 
-        <button onclick="navigateTo('profile')" class="text-left cursor-pointer group">
+        <button type="button" onclick="navigateTo('profile')" class="text-left cursor-pointer group">
           <span class="font-mono text-[10px] sm:text-xs tracking-[0.22em] uppercase text-ink font-bold block group-hover:text-brass transition">
             SAHARIYA ISLAM SHUVO
           </span>
@@ -172,16 +176,16 @@
       <!-- Center Quick Desktop Nav Pills -->
       <nav class="hidden md:flex items-center gap-1.5 bg-paperDark/80 p-1 rounded-full border border-hairline">
         <button onclick="navigateTo('profile')" data-nav="profile" class="top-nav-pill px-3.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider transition cursor-pointer">
-          Profile
+          My Profile
         </button>
         <button onclick="navigateTo('travel')" data-nav="travel" class="top-nav-pill px-3.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider transition cursor-pointer">
-          Travel
+          Travel Chronicles
         </button>
         <button onclick="navigateTo('experience')" data-nav="experience" class="top-nav-pill px-3.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider transition cursor-pointer">
-          Experience
+          My Experience
         </button>
-        <button onclick="navigateTo('contact')" data-nav="contact" class="top-nav-pill px-3.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider transition cursor-pointer">
-          Details &amp; Contact
+        <button onclick="navigateTo('details')" data-nav="details" class="top-nav-pill px-3.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider transition cursor-pointer">
+          My Details &amp; Contact
         </button>
       </nav>
 
@@ -190,12 +194,14 @@
         <!-- Logged Out State -->
         <div id="authHeaderLoggedOut" class="flex items-center gap-2">
           <button
+            type="button"
             onclick="openAuthModal('login')"
             class="font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 border border-ink/25 rounded-full hover:border-ink hover:bg-white transition cursor-pointer"
           >
             Log In
           </button>
           <button
+            type="button"
             onclick="openAuthModal('signup')"
             class="font-mono text-[11px] uppercase tracking-wider px-3.5 py-1.5 bg-ink text-paper rounded-full hover:bg-brass transition cursor-pointer shadow-xs"
           >
@@ -203,13 +209,21 @@
           </button>
         </div>
 
-        <!-- Logged In State -->
+        <!-- Logged In State (Dynamic Member Name & Picture) -->
         <div id="authHeaderLoggedIn" class="hidden items-center gap-2">
-          <div class="hidden sm:flex flex-col text-right mr-1">
-            <span id="headerUserName" class="font-mono text-[11px] font-bold text-ink uppercase tracking-wider">Member</span>
-            <span class="font-pencil text-xs text-brass leading-none">Verified ID</span>
+          <img
+            id="headerMemberAvatar"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80"
+            onerror="this.src='https://placehold.co/160x160/EFECE4/181817?text=ID'"
+            alt="Logged in member portrait"
+            class="w-8 h-8 rounded-full object-cover border border-brass"
+          />
+          <div class="flex flex-col text-left sm:text-right mr-0.5">
+            <span id="headerUserName" class="font-mono text-[11px] font-bold text-ink uppercase tracking-wider leading-tight">Member</span>
+            <span id="headerUserIdLabel" class="font-pencil text-xs text-brass leading-none">@member</span>
           </div>
           <button
+            type="button"
             onclick="openRegistryModal()"
             title="View All Registered User IDs"
             class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1.5 border border-brass/50 text-brass rounded-full hover:bg-brass hover:text-white transition cursor-pointer"
@@ -217,6 +231,7 @@
             IDs (<span id="userCountBadge">1</span>)
           </button>
           <button
+            type="button"
             onclick="logoutUser()"
             class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1.5 border border-red-900/25 text-red-900 rounded-full hover:bg-red-900 hover:text-white transition cursor-pointer"
           >
@@ -227,14 +242,43 @@
     </div>
   </header>
 
+  <!-- Active Logged-In Member Identity Strip (Appears when a user logs in) -->
+  <div id="activeMemberBanner" class="hidden bg-paperDark/95 border-b border-brass/35">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <img
+          id="bannerMemberAvatar"
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80"
+          onerror="this.src='https://placehold.co/120x120/EFECE4/181817?text=ID'"
+          alt="Active member photo"
+          class="w-7 h-7 rounded-full object-cover border border-ink/30"
+        />
+        <p class="font-mono text-[11px] text-ink">
+          Active Session: <strong id="bannerMemberName" class="text-brass">Member</strong>
+          <span class="text-graphite">(<span id="bannerMemberId">id</span>)</span> — Viewing Sahariya Islam Shuvo's Portfolio
+        </p>
+      </div>
+      <button
+        type="button"
+        onclick="logoutUser()"
+        class="font-mono text-[10px] uppercase tracking-wider underline text-graphite hover:text-ink cursor-pointer"
+      >
+        Switch / Log Out
+      </button>
+    </div>
+  </div>
+
   <!-- ===================================================================== -->
   <!-- 3-LINE SLIDE-OUT SIDE NAVIGATION DRAWER (SEPARATE PAGES)              -->
   <!-- ===================================================================== -->
-  <div id="drawerBackdrop" class="fixed inset-0 bg-ink/45 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <div id="drawerBackdrop" class="fixed inset-0 bg-ink/45 backdrop-blur-xs z-[60] hidden opacity-0 transition-opacity duration-300"></div>
 
   <aside
-    id="sideDrawer"
-    class="fixed top-0 left-0 h-full w-80 max-w-[86vw] bg-paper border-r border-ink/20 z-50 transform -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between p-6 shadow-2xl"
+    id="navDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site Navigation Menu"
+    class="fixed top-0 left-0 h-full w-80 max-w-[86vw] bg-paper border-r border-ink/25 z-[70] transform -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between p-6 shadow-2xl"
   >
     <div>
       <!-- Drawer Top Header -->
@@ -245,31 +289,33 @@
         </div>
         <button
           id="closeDrawerBtn"
-          aria-label="Close Navigation Drawer"
-          class="p-2 rounded-full border border-ink/20 hover:bg-ink hover:text-paper transition cursor-pointer"
+          type="button"
+          aria-label="Close Navigation Menu"
+          class="p-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full border border-ink/20 hover:bg-ink hover:text-paper transition cursor-pointer"
         >
-          <i data-lucide="x" class="w-4 h-4"></i>
+          <i data-lucide="x" class="w-4 h-4 pointer-events-none"></i>
         </button>
       </div>
 
-      <!-- Mini Portrait Card -->
+      <!-- Mini Portrait Card (Reflects Logged-In Member or Sahariya Islam Shuvo) -->
       <div class="my-5 p-3.5 gallery-card flex items-center gap-3.5">
         <img
           id="drawerAvatarImg"
-          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=200&amp;q=80"
           onerror="this.src='https://placehold.co/200x200/EFECE4/181817?text=S+I+S'"
-          alt="Sahariya Islam Shuvo"
+          alt="Profile portrait"
           class="w-12 h-12 rounded-full object-cover border border-brass"
         />
-        <div>
-          <p class="font-serif text-lg font-semibold leading-tight text-ink">Sahariya Islam Shuvo</p>
-          <p class="font-pencil text-base text-brass leading-tight">Web Developer</p>
+        <div class="min-w-0">
+          <p id="drawerDisplayName" class="font-serif text-lg font-semibold leading-tight text-ink truncate">Sahariya Islam Shuvo</p>
+          <p id="drawerDisplayRole" class="font-pencil text-base text-brass leading-tight truncate">Web Developer</p>
         </div>
       </div>
 
-      <!-- Separate Page Navigation Links (CV Completely Removed) -->
+      <!-- Separate Page Navigation Links -->
       <nav class="space-y-2 mt-4">
         <button
+          type="button"
           onclick="navigateTo('profile'); closeDrawer();"
           data-drawer-nav="profile"
           class="drawer-nav-item w-full text-left flex items-center justify-between px-4 py-3 rounded-xl transition cursor-pointer group"
@@ -278,10 +324,11 @@
             <span class="font-mono text-xs text-brass">01</span>
             <span class="font-serif text-xl group-hover:translate-x-1 transition-transform">My Profile</span>
           </div>
-          <span class="font-pencil text-base text-graphite">Home &amp; 3D</span>
+          <span class="font-pencil text-base text-graphite">Developer &amp; Portrait</span>
         </button>
 
         <button
+          type="button"
           onclick="navigateTo('travel'); closeDrawer();"
           data-drawer-nav="travel"
           class="drawer-nav-item w-full text-left flex items-center justify-between px-4 py-3 rounded-xl transition cursor-pointer group"
@@ -290,10 +337,11 @@
             <span class="font-mono text-xs text-brass">02</span>
             <span class="font-serif text-xl group-hover:translate-x-1 transition-transform">Travel Chronicles</span>
           </div>
-          <span class="font-pencil text-base text-graphite">Destinations</span>
+          <span class="font-pencil text-base text-graphite">Bangladesh Places</span>
         </button>
 
         <button
+          type="button"
           onclick="navigateTo('experience'); closeDrawer();"
           data-drawer-nav="experience"
           class="drawer-nav-item w-full text-left flex items-center justify-between px-4 py-3 rounded-xl transition cursor-pointer group"
@@ -302,19 +350,20 @@
             <span class="font-mono text-xs text-brass">03</span>
             <span class="font-serif text-xl group-hover:translate-x-1 transition-transform">My Experience</span>
           </div>
-          <span class="font-pencil text-base text-graphite">Work &amp; Stack</span>
+          <span class="font-pencil text-base text-graphite">Web &amp; Systems</span>
         </button>
 
         <button
-          onclick="navigateTo('contact'); closeDrawer();"
-          data-drawer-nav="contact"
+          type="button"
+          onclick="navigateTo('details'); closeDrawer();"
+          data-drawer-nav="details"
           class="drawer-nav-item w-full text-left flex items-center justify-between px-4 py-3 rounded-xl transition cursor-pointer group"
         >
           <div class="flex items-center gap-3">
             <span class="font-mono text-xs text-brass">04</span>
             <span class="font-serif text-xl group-hover:translate-x-1 transition-transform">My Details &amp; Contact</span>
           </div>
-          <span class="font-pencil text-base text-graphite">Connect</span>
+          <span class="font-pencil text-base text-graphite">Phones &amp; Socials</span>
         </button>
       </nav>
     </div>
@@ -322,12 +371,14 @@
     <!-- Drawer Bottom Actions -->
     <div class="pt-4 border-t border-hairline space-y-2.5">
       <button
+        type="button"
         onclick="closeDrawer(); openAuthModal('signup');"
         class="w-full py-2.5 px-4 bg-ink text-paper font-mono text-xs uppercase tracking-widest rounded-xl hover:bg-brass transition cursor-pointer"
       >
         Sign Up / Log In
       </button>
       <button
+        type="button"
         onclick="closeDrawer(); openRegistryModal();"
         class="w-full py-2 px-4 border border-ink/25 text-ink font-mono text-[11px] uppercase tracking-wider rounded-xl hover:bg-white transition cursor-pointer"
       >
@@ -342,13 +393,13 @@
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-16">
 
     <!-- =================================================================== -->
-    <!-- PAGE 01: MY PROFILE (HOME + PORTRAIT + INTERACTIVE 3D MODEL)        -->
+    <!-- PAGE 01: MY PROFILE (HOME + PORTRAIT + SPATIAL SPECIMEN)          -->
     <!-- =================================================================== -->
     <section id="page-profile" class="page-view active space-y-12">
       <!-- Editorial Hero Header -->
       <div class="text-center max-w-3xl mx-auto space-y-4">
         <p class="font-mono text-[11px] sm:text-xs tracking-[0.26em] uppercase text-graphite">
-          FOLIO EDITION 2026 — DHAKA, BANGLADESH // 23.8103° N, 90.4125° E
+          PERSONAL PORTFOLIO // SAHARIYA ISLAM SHUVO — MIRPUR, DHAKA
         </p>
 
         <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-ink leading-[1.08]">
@@ -357,44 +408,46 @@
 
         <div class="pt-1">
           <span class="font-pencil text-2xl sm:text-3xl text-brass pencil-underline">
-            Web Developer &amp; Interactive Interface Architect
+            Web Developer building clean, responsive &amp; realistic web experiences
           </span>
         </div>
 
         <p class="font-serif text-lg sm:text-xl text-graphite leading-relaxed pt-3 max-w-2xl mx-auto">
-          Crafting refined, high-precision digital experiences that blend modern web engineering with timeless editorial aesthetics and scientific clarity.
+          I design and engineer modern websites, interactive dashboards, field data tools, and travel journals with scientific precision and editorial clarity.
         </p>
       </div>
 
       <!-- Twin Editorial Spec Cards -->
-      <div class="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 border border-hairline bg-white/80 shadow-xs">
+      <div class="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 border border-hairline bg-white/85 shadow-xs">
         <div class="p-5 sm:p-6 border-b sm:border-b-0 sm:border-r border-hairline text-center blueprint-crosshair">
           <span class="block font-mono text-[10px] tracking-[0.22em] uppercase text-graphite mb-1">
-            CORE PROFESSION
+            ROLE &amp; SPECIALTY
           </span>
           <span class="font-serif text-2xl text-ink">Web Developer</span>
-          <span class="block font-pencil text-base text-brass mt-0.5">Frontend &amp; Interactive Systems</span>
+          <span class="block font-pencil text-base text-brass mt-0.5">Frontend, Systems &amp; Interactive UI</span>
         </div>
         <div class="p-5 sm:p-6 text-center blueprint-crosshair">
           <span class="block font-mono text-[10px] tracking-[0.22em] uppercase text-graphite mb-1">
-            DIRECT WHATSAPP
+            WHATSAPP &amp; PHONE
           </span>
-          <a href="https://wa.me/8801791996607" target="_blank" rel="noopener" class="font-serif text-2xl text-ink hover:text-brass transition">
+          <a href="https://wa.me/8801791996607" target="_blank" rel="noopener noreferrer" class="font-serif text-2xl text-ink hover:text-brass transition">
             01791996607
           </a>
-          <span class="block font-pencil text-base text-brass mt-0.5">Tap to message instantly</span>
+          <span class="block font-pencil text-base text-brass mt-0.5">Alt: 01577298608</span>
         </div>
       </div>
 
-      <!-- Dual Showcase: Left = Profile Portrait Card | Right = Interactive 3D Model -->
+      <!-- Dual Showcase: Left = Profile & Active Member Card | Right = Spatial Specimen -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
-        <!-- Portrait Card -->
+        <!-- Portrait & Dynamic Member Card -->
         <div class="pencil-frame bg-white p-5 flex flex-col justify-between">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-graphite">FIG 01 — PORTRAIT</span>
+              <span id="portraitCardTag" class="font-mono text-[10px] uppercase tracking-[0.22em] text-graphite">
+                FIG 01 — DEVELOPER PORTRAIT
+              </span>
               <label class="font-mono text-[11px] uppercase tracking-wider text-brass hover:text-ink underline underline-offset-4 cursor-pointer">
-                Change Photo
+                Upload Photo
                 <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" />
               </label>
             </div>
@@ -402,36 +455,1983 @@
             <div class="relative overflow-hidden rounded-xl aspect-[4/4] bg-paperDark border border-hairline">
               <img
                 id="mainProfileImg"
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85"
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
                 onerror="this.src='https://placehold.co/600x600/EFECE4/181817?text=Sahariya+Islam+Shuvo'"
                 alt="Sahariya Islam Shuvo — Web Developer"
                 class="w-full h-full object-cover transition duration-700 hover:scale-105"
               />
+              <div id="memberOverlayBadge" class="hidden absolute bottom-3 left-3 right-3 bg-paper/95 backdrop-blur-xs px-3.5 py-2 rounded-lg border border-ink/20 flex items-center justify-between">
+                <div>
+                  <span class="font-mono text-[9px] uppercase tracking-widest text-brass block">LOGGED IN MEMBER</span>
+                  <span id="overlayMemberName" class="font-serif text-lg font-semibold text-ink">Member Name</span>
+                </div>
+                <span id="overlayMemberId" class="font-mono text-xs text-graphite">@id</span>
+              </div>
             </div>
           </div>
 
-          <div class="pt-4 flex items-center justify-between">
-            <div>
-              <h2 class="font-serif text-2xl font-semibold text-ink">Sahariya Islam Shuvo</h2>
-              <p class="font-pencil text-lg text-brass">Creative Web Developer</p>
+          <div class="pt-4 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h2 id="heroCardName" class="font-serif text-2xl font-semibold text-ink truncate">Sahariya Islam Shuvo</h2>
+              <p id="heroCardSubtitle" class="font-pencil text-lg text-brass truncate">Web Developer • Dhaka, Bangladesh</p>
             </div>
             <button
-              onclick="navigateTo('contact')"
-              class="font-mono text-[11px] uppercase tracking-wider px-3.5 py-2 border border-ink/25 rounded-lg hover:bg-ink hover:text-paper transition cursor-pointer"
+              type="button"
+              onclick="navigateTo('details')"
+              class="shrink-0 font-mono text-[11px] uppercase tracking-wider px-3.5 py-2 border border-ink/25 rounded-lg hover:bg-ink hover:text-paper transition cursor-pointer"
             >
               Details →
             </button>
           </div>
         </div>
 
-        <!-- Interactive 3D Scientific Model Card -->
+        <!-- Tactile Spatial Specimen Card -->
         <div class="pencil-frame bg-white p-5 flex flex-col justify-between">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-graphite">FIG 02 — 3D ARCHITECTURE</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-graphite">FIG 02 — ARCHITECTURAL WIREFRAME</span>
               <span class="font-pencil text-base text-brass">Drag or touch to rotate</span>
             </div>
 
             <div id="threeCanvasContainer" class="relative overflow-hidden rounded-xl aspect-[4/4] bg-[#F2EFE8] border border-hairline cursor-grab active:cursor-grabbing">
-              <!-- Three.js WebGL Canvas Renders Here -->
-              <div class="absol
+              <div class="absolute bottom-3 left-3 pointer-events-none bg-paper/95 backdrop-blur-xs px-3 py-1 border border-ink/15 rounded-full">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink">GEOMETRIC AXIS SPECIMEN</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-2xl font-semibold text-ink">Precision Structure</h2>
+              <p class="font-pencil text-lg text-brass">Interactive perspective &amp; balance</p>
+            </div>
+            <button
+              type="button"
+              onclick="openAuthModal('signup')"
+              class="shrink-0 font-mono text-[11px] uppercase tracking-wider px-3.5 py-2 bg-ink text-paper rounded-lg hover:bg-brass transition cursor-pointer"
+            >
+              Sign Up / Log In →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explore Separate Pages Quick Directory -->
+      <div class="pt-4">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-mono text-xs uppercase tracking-[0.24em] text-graphite">SEPARATE PORTFOLIO PAGES</span>
+          <span class="font-pencil text-lg text-brass">Open any section</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <button type="button" onclick="navigateTo('travel')" class="gallery-card p-5 text-left group cursor-pointer">
+            <span class="font-mono text-[10px] tracking-widest uppercase text-brass block mb-1">PAGE 02</span>
+            <h3 class="font-serif text-2xl font-semibold text-ink group-hover:text-brass transition">Travel Chronicles →</h3>
+            <p class="font-serif text-base text-graphite mt-1">Cox's Bazar, Sajek Valley, Sylhet, Rangamati, Bandarban &amp; Kuakata with photos and notes.</p>
+          </button>
+
+          <button type="button" onclick="navigateTo('experience')" class="gallery-card p-5 text-left group cursor-pointer">
+            <span class="font-mono text-[10px] tracking-widest uppercase text-brass block mb-1">PAGE 03</span>
+            <h3 class="font-serif text-2xl font-semibold text-ink group-hover:text-brass transition">My Experience →</h3>
+            <p class="font-serif text-base text-graphite mt-1">Web development, field research &amp; survey systems, data dashboards, and freelance work.</p>
+          </button>
+
+          <button type="button" onclick="navigateTo('details')" class="gallery-card p-5 text-left group cursor-pointer">
+            <span class="font-mono text-[10px] tracking-widest uppercase text-brass block mb-1">PAGE 04</span>
+            <h3 class="font-serif text-2xl font-semibold text-ink group-hover:text-brass transition">My Details &amp; Contact →</h3>
+            <p class="font-serif text-base text-graphite mt-1">Phone numbers, WhatsApp 01791996607, Facebook, Instagram, and LinkedIn.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 02: TRAVEL CHRONICLES (DEDICATED SEPARATE PAGE)                -->
+    <!-- =================================================================== -->
+    <section id="page-travel" class="page-view space-y-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-6">
+        <div class="space-y-2">
+          <span class="font-mono text-xs tracking-[0.25em] uppercase text-brass block">
+            PAGE 02 // TRAVEL CHRONICLES
+          </span>
+          <h1 class="font-serif text-4xl sm:text-5xl text-ink">
+            Travel Chronicles
+          </h1>
+          <p class="font-pencil text-2xl text-graphite">
+            Places visited across Bangladesh — coastlines, misty hills, tea valleys, and rivers
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="toggleAddPlaceForm()"
+          class="font-mono text-xs uppercase tracking-wider px-4 py-2.5 bg-ink text-paper rounded-xl hover:bg-brass transition flex items-center gap-2 cursor-pointer shadow-xs"
+        >
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          Add New Destination
+        </button>
+      </div>
+
+      <!-- Region Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-mono text-[11px] uppercase tracking-wider text-graphite mr-2">Filter:</span>
+        <button type="button" onclick="filterTravel('all')" data-region="all" class="region-filter-btn px-3.5 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider bg-ink text-paper cursor-pointer">
+          All Places
+        </button>
+        <button type="button" onclick="filterTravel('Coast')" data-region="Coast" class="region-filter-btn px-3.5 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider border border-hairline bg-white hover:border-ink cursor-pointer">
+          Coast &amp; Sea
+        </button>
+        <button type="button" onclick="filterTravel('Hills')" data-region="Hills" class="region-filter-btn px-3.5 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider border border-hairline bg-white hover:border-ink cursor-pointer">
+          Hills &amp; Valleys
+        </button>
+        <button type="button" onclick="filterTravel('Wetlands')" data-region="Wetlands" class="region-filter-btn px-3.5 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider border border-hairline bg-white hover:border-ink cursor-pointer">
+          Lakes &amp; Rivers
+        </button>
+      </div>
+
+      <!-- Collapsible Add New Destination Form -->
+      <form id="addPlaceForm" class="hidden pencil-frame bg-white p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between border-b border-hairline pb-3">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-brass">NEW TRAVEL LOG</span>
+            <h3 class="font-serif text-2xl font-semibold">Add a Visited Destination</h3>
+          </div>
+          <button type="button" onclick="toggleAddPlaceForm()" class="font-mono text-xs text-graphite hover:text-ink cursor-pointer">
+            [Close]
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-wider mb-1">Destination Name *</label>
+            <input type="text" id="placeTitleInput" required placeholder="e.g. Saint Martin's Island" class="w-full px-3.5 py-2 border border-hairline rounded-lg bg-paper font-serif text-lg focus:outline-none focus:border-ink" />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-wider mb-1">Date / Season *</label>
+            <input type="text" id="placeDateInput" required placeholder="e.g. January 2026" class="w-full px-3.5 py-2 border border-hairline rounded-lg bg-paper font-serif text-lg focus:outline-none focus:border-ink" />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-wider mb-1">Category *</label>
+            <select id="placeRegionInput" class="w-full px-3.5 py-2.5 border border-hairline rounded-lg bg-paper font-mono text-xs focus:outline-none focus:border-ink">
+              <option value="Coast">Coast &amp; Sea</option>
+              <option value="Hills">Hills &amp; Valleys</option>
+              <option value="Wetlands">Lakes &amp; Rivers</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[11px] uppercase tracking-wider mb-1">Upload Destination Photo (Optional)</label>
+          <input type="file" id="placeImageInput" accept="image/*" class="w-full text-xs font-mono file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-ink file:text-paper hover:file:bg-brass cursor-pointer" />
+        </div>
+
+        <div>
+          <label class="block font-mono text-[11px] uppercase tracking-wider mb-1">Travel Notes &amp; Details *</label>
+          <textarea id="placeDescInput" rows="3" required placeholder="Write your observations, scenery details, and trip notes..." class="w-full px-3.5 py-2 border border-hairline rounded-lg bg-paper font-serif text-lg focus:outline-none focus:border-ink"></textarea>
+        </div>
+
+        <button type="submit" class="px-6 py-2.5 bg-ink text-paper font-mono text-xs uppercase tracking-widest rounded-lg hover:bg-brass transition cursor-pointer">
+          Save Destination
+        </button>
+      </form>
+
+      <!-- Travel Gallery Cards -->
+      <div id="vromonGrid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 03: MY EXPERIENCE (DEDICATED SEPARATE PAGE)                    -->
+    <!-- =================================================================== -->
+    <section id="page-experience" class="page-view space-y-10">
+      <div class="space-y-2 border-b border-hairline pb-6">
+        <span class="font-mono text-xs tracking-[0.25em] uppercase text-brass block">
+          PAGE 03 // MY EXPERIENCE
+        </span>
+        <h1 class="font-serif text-4xl sm:text-5xl text-ink">
+          My Experience
+        </h1>
+        <p class="font-pencil text-2xl text-graphite">
+          Web development, field research &amp; survey systems, data tracking dashboards, and freelance work
+        </p>
+      </div>
+
+      <!-- Core Experience Pillars Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="gallery-card p-5 blueprint-crosshair">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-brass block mb-2">01 // WEB DEVELOPMENT</span>
+          <h3 class="font-serif text-2xl font-semibold text-ink">Responsive Web Apps</h3>
+          <p class="font-serif text-base text-graphite mt-1.5">Clean HTML5, Tailwind CSS, JavaScript architectures, and fast mobile-first interfaces.</p>
+        </div>
+
+        <div class="gallery-card p-5 blueprint-crosshair">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-brass block mb-2">02 // FIELD &amp; SURVEY</span>
+          <h3 class="font-serif text-2xl font-semibold text-ink">Field Research &amp; Survey Systems</h3>
+          <p class="font-serif text-base text-graphite mt-1.5">Structured questionnaire workflows, validation rules, and reliable on-ground data capture forms.</p>
+        </div>
+
+        <div class="gallery-card p-5 blueprint-crosshair">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-brass block mb-2">03 // ANALYTICS UI</span>
+          <h3 class="font-serif text-2xl font-semibold text-ink">Data Tracking Dashboards</h3>
+          <p class="font-serif text-base text-graphite mt-1.5">Clear status views, filterable records, progress metrics, and organized reporting panels.</p>
+        </div>
+
+        <div class="gallery-card p-5 blueprint-crosshair">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-brass block mb-2">04 // CLIENT DELIVERY</span>
+          <h3 class="font-serif text-2xl font-semibold text-ink">Freelance Web Work</h3>
+          <p class="font-serif text-base text-graphite mt-1.5">End-to-end delivery of custom sites, member portals, and live deployments on modern hosting.</p>
+        </div>
+      </div>
+
+      <!-- Detailed Experience Timeline -->
+      <div class="space-y-6">
+        <h2 class="font-serif text-3xl text-ink">Experience Breakdown</h2>
+
+        <div class="space-y-6 border-l-2 border-brass/50 pl-6 ml-2">
+          <!-- Item 1 -->
+          <div class="relative pencil-frame bg-white p-6 sm:p-7">
+            <span class="absolute -left-[33px] top-7 w-4 h-4 rounded-full bg-paper border-2 border-brass"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs uppercase tracking-widest text-brass font-bold">WEB DEVELOPMENT &amp; FREELANCE</span>
+              <span class="font-mono text-[11px] px-3 py-0.5 bg-paperDark rounded-full border border-hairline">ACTIVE PRACTICE</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Full-Frontend &amp; Interactive Web Development</h3>
+            <p class="font-serif text-lg text-graphite mt-2 leading-relaxed">
+              Designing and building bespoke websites, personal portfolios, authentication flows, and multi-view applications tailored to client goals with strong visual hierarchy and smooth mobile performance.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="font-mono text-[10px] px-2.5 py-1 bg-paper border border-hairline rounded">HTML5 &amp; Tailwind CSS</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 bg-paper border border-hairline rounded">JavaScript ES6+</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 bg-paper border border-hairline rounded">Responsive UI/UX</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 bg-paper border border-hairline rounded">Freelance Delivery</span>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="relative pencil-frame bg-white p-6 sm:p-7">
+            <span class="absolute -left-[33px] top-7 w-4 h-4 rounded-full bg-paper border-2 border-ink"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs uppercase tracking-widest text-brass font-bold">FIELD RESEARCH &amp; DATA TRACKING</span>
+              <span class="font-mono text-[11px] px-3 py-0.5 bg-paperDark rounded-full border border-hairline">SURVEY &amp; REPORTING</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Field Research, Survey Systems &amp; Data Tracking Dashboards</h3>
+            <p class="font-serif text-lg text-graphite mt-2 leading-relaxed">
+              Building structured field survey interfaces, respondent checklists, and data tracking dashboards that turn raw field entries into clean, searchable, and easy-to-review summaries.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="font-mono text-[10px] px-2.5 py-1 bg-paper border border-hairline rounded">Survey Form Logic</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 bg-paper border border-hairline rounded">Data Tracking Tables</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 bg-paper border border-hairline rounded">Field Verification</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 04: MY DETAILS & CONTACT (DEDICATED SEPARATE PAGE)             -->
+    <!-- =================================================================== -->
+    <section id="page-details" class="page-view space-y-10">
+      <div class="space-y-2 border-b border-hairline pb-6">
+        <span class="font-mono text-xs tracking-[0.25em] uppercase text-brass block">
+          PAGE 04 // MY DETAILS &amp; CONTACT
+        </span>
+        <h1 class="font-serif text-4xl sm:text-5xl text-ink">
+          My Details &amp; Contact
+        </h1>
+        <p class="font-pencil text-2xl text-graphite">
+          Direct phone numbers, WhatsApp line, and official social media links
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <!-- Official Identity & Contact Card -->
+        <div class="pencil-frame bg-white p-6 sm:p-8 space-y-5 blueprint-crosshair">
+          <div class="border-b border-hairline pb-3">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-brass">PERSONAL DETAILS</span>
+            <h2 class="font-serif text-3xl font-semibold text-ink">Contact Information</h2>
+          </div>
+
+          <dl class="space-y-4 font-serif text-lg">
+            <div class="flex justify-between items-baseline border-b border-hairline/60 pb-2.5 gap-4">
+              <dt class="font-mono text-xs uppercase tracking-wider text-graphite">Name</dt>
+              <dd class="font-semibold text-ink text-right">Sahariya Islam Shuvo</dd>
+            </div>
+            <div class="flex justify-between items-baseline border-b border-hairline/60 pb-2.5 gap-4">
+              <dt class="font-mono text-xs uppercase tracking-wider text-graphite">Profession</dt>
+              <dd class="text-ink text-right">Web Developer</dd>
+            </div>
+            <div class="flex justify-between items-baseline border-b border-hairline/60 pb-2.5 gap-4">
+              <dt class="font-mono text-xs uppercase tracking-wider text-graphite">Phone &amp; WhatsApp</dt>
+              <dd class="text-right">
+                <a href="https://wa.me/8801791996607" target="_blank" rel="noopener noreferrer" class="text-brass font-semibold hover:underline">
+                  01791996607
+                </a>
+              </dd>
+            </div>
+            <div class="flex justify-between items-baseline border-b border-hairline/60 pb-2.5 gap-4">
+              <dt class="font-mono text-xs uppercase tracking-wider text-graphite">Secondary Phone</dt>
+              <dd class="text-right">
+                <a href="tel:+8801577298608" class="text-ink hover:text-brass hover:underline">
+                  01577298608
+                </a>
+              </dd>
+            </div>
+            <div class="flex justify-between items-baseline gap-4">
+              <dt class="font-mono text-xs uppercase tracking-wider text-graphite">Base Location</dt>
+              <dd class="text-ink text-right">Mirpur, Dhaka, Bangladesh</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Direct Social Profiles Directory Card -->
+        <div class="pencil-frame bg-white p-6 sm:p-8 space-y-5 blueprint-crosshair">
+          <div class="border-b border-hairline pb-3">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-brass">DIRECT PROFILES</span>
+            <h2 class="font-serif text-3xl font-semibold text-ink">Social &amp; Messaging</h2>
+          </div>
+
+          <div class="space-y-3">
+            <a
+              href="https://wa.me/8801791996607"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between p-3.5 rounded-xl border border-hairline hover:border-ink hover:bg-paper transition group"
+            >
+              <div>
+                <span class="font-mono text-xs uppercase tracking-wider text-ink font-bold block">WhatsApp</span>
+                <span class="font-serif text-base text-graphite">01791996607</span>
+              </div>
+              <span class="font-mono text-xs text-brass group-hover:translate-x-1 transition-transform">Chat →</span>
+            </a>
+
+            <a
+              href="https://www.facebook.com/share/1ExB9TnT8Q/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between p-3.5 rounded-xl border border-hairline hover:border-ink hover:bg-paper transition group"
+            >
+              <div>
+                <span class="font-mono text-xs uppercase tracking-wider text-ink font-bold block">Facebook</span>
+                <span class="font-serif text-base text-graphite">Sahariya Islam Shuvo</span>
+              </div>
+              <span class="font-mono text-xs text-brass group-hover:translate-x-1 transition-transform">Profile →</span>
+            </a>
+
+            <a
+              href="https://www.instagram.com/sahariyashuvo_?avpt=MWRoNjNhdnlhOTg2YQ=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between p-3.5 rounded-xl border border-hairline hover:border-ink hover:bg-paper transition group"
+            >
+              <div>
+                <span class="font-mono text-xs uppercase tracking-wider text-ink font-bold block">Instagram</span>
+                <span class="font-serif text-base text-graphite">@sahariyashuvo_</span>
+              </div>
+              <span class="font-mono text-xs text-brass group-hover:translate-x-1 transition-transform">Profile →</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/sahariya-islam-shuvo-303bb2436?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between p-3.5 rounded-xl border border-hairline hover:border-ink hover:bg-paper transition group"
+            >
+              <div>
+                <span class="font-mono text-xs uppercase tracking-wider text-ink font-bold block">LinkedIn</span>
+                <span class="font-serif text-base text-graphite">Sahariya Islam Shuvo</span>
+              </div>
+              <span class="font-mono text-xs text-brass group-hover:translate-x-1 transition-transform">Profile →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- SIGN UP & LOG IN MODAL WITH PICTURE SELECTION & STRICT VERIFICATION -->
+  <!-- ===================================================================== -->
+  <div id="authModal" class="fixed inset-0 bg-ink/60 backdrop-blur-xs z-[80] hidden items-center justify-center p-4">
+    <div class="bg-paper border border-ink w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 relative">
+      <button
+        type="button"
+        onclick="closeAuthModal()"
+        aria-label="Close Modal"
+        class="absolute top-3.5 right-3.5 z-10 p-2 rounded-full bg-white/80 border border-ink/20 hover:bg-ink hover:text-paper transition cursor-pointer"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Left: Interactive Wireframe Specimen Panel -->
+      <div class="md:col-span-5 bg-[#ECE8DD] border-b md:border-b-0 md:border-r border-hairline p-5 flex flex-col justify-between items-center text-center">
+        <div class="w-full text-left">
+          <span class="font-mono text-[10px] tracking-[0.22em] uppercase text-brass font-bold">
+            MEMBER ACCESS // KEY
+          </span>
+          <h4 class="font-serif text-xl font-semibold text-ink">Identity Portal</h4>
+        </div>
+
+        <div id="modal3dContainer" class="w-full h-44 sm:h-52 my-2 rounded-xl border border-hairline bg-paper/65 relative overflow-hidden"></div>
+
+        <p class="font-pencil text-base text-graphite leading-tight">
+          When you log in, your name and picture appear across the site.
+        </p>
+      </div>
+
+      <!-- Right: Login & Sign Up Forms -->
+      <div class="md:col-span-7 p-6 sm:p-8 space-y-5 max-h-[88vh] overflow-y-auto">
+        <div class="flex border-b border-hairline gap-6">
+          <button
+            type="button"
+            id="tabLoginBtn"
+            onclick="switchAuthTab('login')"
+            class="pb-2.5 font-mono text-xs uppercase tracking-widest border-b-2 border-ink font-bold text-ink cursor-pointer"
+          >
+            Log In
+          </button>
+          <button
+            type="button"
+            id="tabSignupBtn"
+            onclick="switchAuthTab('signup')"
+            class="pb-2.5 font-mono text-xs uppercase tracking-widest border-b-2 border-transparent text-graphite hover:text-ink cursor-pointer"
+          >
+            Sign Up (New ID)
+          </button>
+        </div>
+
+        <div id="authFeedbackBox" class="hidden p-3 rounded-lg border text-xs font-mono"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-graphite mb-1">
+              User ID *
+            </label>
+            <input
+              type="text"
+              id="loginUserId"
+              required
+              placeholder="Enter your User ID"
+              class="w-full px-3.5 py-2.5 border border-hairline rounded-lg bg-white font-mono text-sm focus:outline-none focus:border-ink"
+            />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-graphite mb-1">
+              Password *
+            </label>
+            <input
+              type="password"
+              id="loginPassword"
+              required
+              placeholder="••••••••"
+              class="w-full px-3.5 py-2.5 border border-hairline rounded-lg bg-white font-mono text-sm focus:outline-none focus:border-ink"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full py-3 bg-ink text-paper font-mono text-xs uppercase tracking-widest rounded-lg hover:bg-brass transition cursor-pointer"
+          >
+            Verify &amp; Log In
+          </button>
+          <p class="font-mono text-[10px] text-graphite text-center">
+            Demo ID: <span class="text-ink font-bold">shuvo</span> &nbsp;|&nbsp; Password: <span class="text-ink font-bold">shuvo123</span>
+          </p>
+        </form>
+
+        <!-- Sign Up Form (With Name, ID, Password & Picture Upload/Preset) -->
+        <form id="signupForm" class="hidden space-y-3.5">
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-graphite mb-1">
+              Full Name *
+            </label>
+            <input
+              type="text"
+              id="signupFullName"
+              required
+              placeholder="e.g. Nadia Rahman"
+              class="w-full px-3.5 py-2 border border-hairline rounded-lg bg-white font-serif text-lg focus:outline-none focus:border-ink"
+            />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-graphite mb-1">
+              Unique User ID *
+            </label>
+            <input
+              type="text"
+              id="signupUserId"
+              required
+              placeholder="e.g. nadia2026"
+              class="w-full px-3.5 py-2 border border-hairline rounded-lg bg-white font-mono text-sm focus:outline-none focus:border-ink"
+            />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-graphite mb-1">
+              Password *
+            </label>
+            <input
+              type="password"
+              id="signupPassword"
+              required
+              minlength="4"
+              placeholder="Minimum 4 characters"
+              class="w-full px-3.5 py-2 border border-hairline rounded-lg bg-white font-mono text-sm focus:outline-none focus:border-ink"
+            />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-wider text-graphite mb-1">
+              Profile Picture (Upload or Choose)
+            </label>
+            <div class="flex items-center gap-3">
+              <img
+                id="signupPreviewImg"
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=160&amp;q=80"
+                onerror="this.src='https://placehold.co/120x120/EFECE4/181817?text=Avatar'"
+                alt="Selected profile picture preview"
+                class="w-12 h-12 rounded-full object-cover border border-brass shrink-0"
+              />
+              <input
+                type="file"
+                id="signupAvatarFile"
+                accept="image/*"
+                class="w-full text-[11px] font-mono file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-paperDark file:text-ink hover:file:bg-hairline cursor-pointer"
+              />
+            </div>
+            <div class="flex items-center gap-2 mt-2">
+              <span class="font-mono text-[10px] text-graphite">Presets:</span>
+              <button type="button" onclick="selectSignupPreset('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80')" class="font-mono text-[10px] px-2 py-0.5 border border-hairline rounded hover:border-ink cursor-pointer">Portrait A</button>
+              <button type="button" onclick="selectSignupPreset('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80')" class="font-mono text-[10px] px-2 py-0.5 border border-hairline rounded hover:border-ink cursor-pointer">Portrait B</button>
+              <button type="button" onclick="selectSignupPreset('https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80')" class="font-mono text-[10px] px-2 py-0.5 border border-hairline rounded hover:border-ink cursor-pointer">Portrait C</button>
+            </div>
+          </div>
+          <button
+            type="submit"
+            class="w-full py-3 bg-brass text-white font-mono text-xs uppercase tracking-widest rounded-lg hover:bg-ink transition cursor-pointer"
+          >
+            Create ID &amp; Log In
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- REGISTERED USER IDs REGISTRY MODAL                                    -->
+  <!-- ===================================================================== -->
+  <div id="registryModal" class="fixed inset-0 bg-ink/60 backdrop-blur-xs z-[80] hidden items-center justify-center p-4">
+    <div class="bg-paper border border-ink w-full max-w-2xl rounded-2xl shadow-2xl p-6 sm:p-8 space-y-5 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-hairline pb-4">
+        <div>
+          <span class="font-mono text-[10px] tracking-[0.22em] uppercase text-brass font-bold">
+            VERIFIED ACCOUNTS // LIVE REGISTRY
+          </span>
+          <h3 class="font-serif text-2xl sm:text-3xl text-ink">Registered Member IDs</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeRegistryModal()"
+          class="p-2 rounded-full border border-ink/20 hover:bg-ink hover:text-paper transition cursor-pointer"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p class="font-serif text-base text-graphite">
+        Every user who signs up is added to this registry. Login requires a matching User ID and Password.
+      </p>
+
+      <div class="overflow-y-auto border border-hairline rounded-xl bg-white flex-1">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-paperDark border-b border-hairline font-mono text-[10px] uppercase tracking-wider text-graphite">
+              <th class="p-3">#</th>
+              <th class="p-3">Picture</th>
+              <th class="p-3">Full Name</th>
+              <th class="p-3">User ID</th>
+              <th class="p-3">Created</th>
+            </tr>
+          </thead>
+          <tbody id="registryTableBody" class="divide-y divide-hairline font-mono text-xs"></tbody>
+        </table>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <span class="font-pencil text-lg text-brass">Saved in local registry</span>
+        <button
+          type="button"
+          onclick="copyRegistryJSON()"
+          class="font-mono text-xs uppercase tracking-wider px-4 py-2 border border-ink rounded-lg hover:bg-ink hover:text-paper transition cursor-pointer"
+        >
+          Copy User List
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DIRECT BOTTOM SOCIAL & CONTACT ICONS FOOTER                           -->
+  <!-- ===================================================================== -->
+  <footer class="bg-paperDark/90 border-t border-hairline py-8 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-ink font-bold">
+          SAHARIYA ISLAM SHUVO — WEB DEVELOPER
+        </p>
+        <p class="font-pencil text-lg text-brass">
+          WhatsApp: 01791996607 &bull; Phone: 01577298608
+        </p>
+      </div>
+
+      <!-- Direct Clickable Bottom Icons: Facebook, Instagram, LinkedIn, WhatsApp -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://www.facebook.com/share/1ExB9TnT8Q/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Sahariya Islam Shuvo on Facebook"
+          title="Facebook"
+          class="w-11 h-11 rounded-full bg-white border border-ink/20 hover:border-ink hover:bg-ink hover:text-paper transition flex items-center justify-center shadow-xs"
+        >
+          <i data-lucide="facebook" class="w-5 h-5"></i>
+        </a>
+
+        <a
+          href="https://www.instagram.com/sahariyashuvo_?avpt=MWRoNjNhdnlhOTg2YQ=="
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Sahariya Islam Shuvo on Instagram"
+          title="Instagram"
+          class="w-11 h-11 rounded-full bg-white border border-ink/20 hover:border-ink hover:bg-ink hover:text-paper transition flex items-center justify-center shadow-xs"
+        >
+          <i data-lucide="instagram" class="w-5 h-5"></i>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/sahariya-islam-shuvo-303bb2436?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Sahariya Islam Shuvo on LinkedIn"
+          title="LinkedIn"
+          class="w-11 h-11 rounded-full bg-white border border-ink/20 hover:border-ink hover:bg-ink hover:text-paper transition flex items-center justify-center shadow-xs"
+        >
+          <i data-lucide="linkedin" class="w-5 h-5"></i>
+        </a>
+
+        <a
+          href="https://wa.me/8801791996607"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Message Sahariya Islam Shuvo on WhatsApp (01791996607)"
+          title="WhatsApp (01791996607)"
+          class="w-11 h-11 rounded-full bg-ink text-paper border border-ink hover:bg-brass hover:border-brass transition flex items-center justify-center shadow-xs"
+        >
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION                                                    -->
+  <!-- ===================================================================== -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-[90] hidden bg-ink text-paper px-5 py-3 rounded-xl shadow-xl font-mono text-xs tracking-wide border border-brass">
+    Notification
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC (MULTI-PAGE ROUTING, AUTH, 3D & TRAVEL GALLERY)     -->
+  <!-- ===================================================================== -->
+  <script>
+    lucide.createIcons();
+
+    /* ---------------------------------------------------------------------
+       1. MULTI-PAGE SPA ROUTER (SWITCHES BETWEEN SEPARATE PAGES CLEANLY)
+       --------------------------------------------------------------------- */
+    const PAGE_TITLES = {
+      profile: 'My Profile',
+      travel: 'Travel Chronicles',
+      experience: 'My Experience',
+      details: 'My Details & Contact'
+    };
+
+    function navigateTo(pageKey) {
+      if (!PAGE_TITLES[pageKey]) pageKey = 'profile';
+
+      document.querySelectorAll('.page-view').forEach((el) => {
+        el.classList.remove('active');
+      });
+      const targetEl = document.getElementById(`page-${pageKey}`);
+      if (targetEl) targetEl.classList.add('active');
+
+      const labelEl = document.getElementById('activePageLabel');
+      if (labelEl) labelEl.textContent = PAGE_TITLES[pageKey];
+
+      document.querySelectorAll('.top-nav-pill').forEach((btn) => {
+        if (btn.dataset.nav === pageKey) {
+          btn.classList.add('bg-ink', 'text-paper');
+          btn.classList.remove('text-graphite', 'hover:text-ink');
+        } else {
+          btn.classList.remove('bg-ink', 'text-paper');
+          btn.classList.add('text-graphite', 'hover:text-ink');
+        }
+      });
+
+      document.querySelectorAll('.drawer-nav-item').forEach((btn) => {
+        if (btn.dataset.drawerNav === pageKey) {
+          btn.classList.add('bg-paperDark', 'border', 'border-brass/40');
+        } else {
+          btn.classList.remove('bg-paperDark', 'border', 'border-brass/40');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (pageKey === 'profile') {
+        setTimeout(resizeHero3D, 60);
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       2. MULTI-USER AUTHENTICATION & DYNAMIC MEMBER IDENTITY
+       --------------------------------------------------------------------- */
+    const STORAGE_USERS_KEY = 'shuvo_portfolio_users_en_v3';
+    const STORAGE_SESSION_KEY = 'shuvo_portfolio_session_en_v3';
+    const STORAGE_PLACES_KEY = 'shuvo_portfolio_places_en_v3';
+    const STORAGE_AVATAR_KEY = 'shuvo_portfolio_avatar_en_v3';
+
+    const DEFAULT_SHUVO_AVATAR =
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85';
+
+    let pendingSignupAvatar =
+      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';
+
+    const defaultUsers = [
+      {
+        fullName: 'Sahariya Islam Shuvo',
+        userId: 'shuvo',
+        passwordHash: btoa('shuvo123'),
+        avatar: DEFAULT_SHUVO_AVATAR,
+        createdAt: '2026-01-01 09:00'
+      }
+    ];
+
+    function getRegisteredUsers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_USERS_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(defaultUsers));
+          return defaultUsers;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return defaultUsers;
+      }
+    }
+
+    function saveRegisteredUsers(users) {
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+      updateUserCountBadge();
+    }
+
+    function getActiveSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setActiveSession(userObj) {
+      if (userObj) {
+        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(userObj));
+      } else {
+        localStorage.removeItem(STORAGE_SESSION_KEY);
+      }
+      renderAuthUI();
+      applyDynamicMemberIdentity();
+    }
+
+    function updateUserCountBadge() {
+      const badge = document.getElementById('userCountBadge');
+      if (badge) badge.textContent = getRegisteredUsers().length;
+    }
+
+    // Reflects logged-in user's name and picture across the site while preserving Shuvo's core portfolio identity
+    function applyDynamicMemberIdentity() {
+      const session = getActiveSession();
+      const customShuvoAvatar = localStorage.getItem(STORAGE_AVATAR_KEY) || DEFAULT_SHUVO_AVATAR;
+
+      const mainProfileImg = document.getElementById('mainProfileImg');
+      const drawerAvatarImg = document.getElementById('drawerAvatarImg');
+      const headerMemberAvatar = document.getElementById('headerMemberAvatar');
+      const bannerMemberAvatar = document.getElementById('bannerMemberAvatar');
+
+      const activeMemberBanner = document.getElementById('activeMemberBanner');
+      const bannerMemberName = document.getElementById('bannerMemberName');
+      const bannerMemberId = document.getElementById('bannerMemberId');
+
+      const drawerDisplayName = document.getElementById('drawerDisplayName');
+      const drawerDisplayRole = document.getElementById('drawerDisplayRole');
+
+      const portraitCardTag = document.getElementById('portraitCardTag');
+      const memberOverlayBadge = document.getElementById('memberOverlayBadge');
+      const overlayMemberName = document.getElementById('overlayMemberName');
+      const overlayMemberId = document.getElementById('overlayMemberId');
+      const heroCardName = document.getElementById('heroCardName');
+      const heroCardSubtitle = document.getElementById('heroCardSubtitle');
+
+      if (session) {
+        const memberPic = session.avatar || customShuvoAvatar;
+        headerMemberAvatar.src = memberPic;
+        bannerMemberAvatar.src = memberPic;
+        mainProfileImg.src = memberPic;
+        drawerAvatarImg.src = memberPic;
+
+        activeMemberBanner.classList.remove('hidden');
+        bannerMemberName.textContent = session.fullName;
+        bannerMemberId.textContent = `@${session.userId}`;
+
+        drawerDisplayName.textContent = session.fullName;
+        drawerDisplayRole.textContent = `Member (@${session.userId}) • Shuvo's Site`;
+
+        portraitCardTag.textContent = `MEMBER VIEW — ${session.userId.toUpperCase()}`;
+        memberOverlayBadge.classList.remove('hidden');
+        overlayMemberName.textContent = session.fullName;
+        overlayMemberId.textContent = `@${session.userId}`;
+        heroCardName.textContent = session.fullName;
+        heroCardSubtitle.textContent = `Signed in as @${session.userId} • Portfolio of Sahariya Islam Shuvo (Web Developer)`;
+      } else {
+        activeMemberBanner.classList.add('hidden');
+        mainProfileImg.src = customShuvoAvatar;
+        drawerAvatarImg.src = customShuvoAvatar;
+
+        drawerDisplayName.textContent = 'Sahariya Islam Shuvo';
+        drawerDisplayRole.textContent = 'Web Developer';
+
+        portraitCardTag.textContent = 'FIG 01 — DEVELOPER PORTRAIT';
+        memberOverlayBadge.classList.add('hidden');
+        heroCardName.textContent = 'Sahariya Islam Shuvo';
+        heroCardSubtitle.textContent = 'Web Developer • Dhaka, Bangladesh';
+      }
+    }
+
+    function renderAuthUI() {
+      const session = getActiveSession();
+      const loggedOutEl = document.getElementById('authHeaderLoggedOut');
+      const loggedInEl = document.getElementById('authHeaderLoggedIn');
+      const headerUserName = document.getElementById('headerUserName');
+      const headerUserIdLabel = document.getElementById('headerUserIdLabel');
+
+      updateUserCountBadge();
+
+      if (session) {
+        loggedOutEl.classList.add('hidden');
+        loggedInEl.classList.remove('hidden');
+        loggedInEl.classList.add('flex');
+        headerUserName.textContent = session.fullName;
+        headerUserIdLabel.textContent = `@${session.userId}`;
+      } else {
+        loggedOutEl.classList.remove('hidden');
+        loggedInEl.classList.add('hidden');
+        loggedInEl.classList.remove('flex');
+      }
+    }
+
+    function selectSignupPreset(url) {
+      pendingSignupAvatar = url;
+      document.getElementById('signupPreviewImg').src = url;
+    }
+
+    const signupAvatarFile = document.getElementById('signupAvatarFile');
+    if (signupAvatarFile) {
+      signupAvatarFile.addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          pendingSignupAvatar = ev.target.result;
+          document.getElementById('signupPreviewImg').src = pendingSignupAvatar;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Sign Up Handler
+    document.getElementById('signupForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const fullName = document.getElementById('signupFullName').value.trim();
+      const userId = document.getElementById('signupUserId').value.trim().toLowerCase();
+      const password = document.getElementById('signupPassword').value;
+
+      if (!fullName || !userId || !password) return;
+
+      const users = getRegisteredUsers();
+      if (users.some((u) => u.userId.toLowerCase() === userId)) {
+        showAuthFeedback('This User ID is already registered. Please choose another ID.', 'error');
+        return;
+      }
+
+      const formattedDate = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      const newUser = {
+        fullName,
+        userId,
+        passwordHash: btoa(password),
+        avatar: pendingSignupAvatar,
+        createdAt: formattedDate
+      };
+
+      users.push(newUser);
+      saveRegisteredUsers(users);
+      setActiveSession({
+        fullName: newUser.fullName,
+        userId: newUser.userId,
+        avatar: newUser.avatar
+      });
+
+      showAuthFeedback(`Account created for ${fullName} (@${userId})!`, 'success');
+      showToast(`Welcome ${fullName}! Your name and photo are now active.`);
+
+      setTimeout(() => {
+        closeAuthModal();
+        document.getElementById('signupForm').reset();
+      }, 800);
+    });
+
+    // Log In Handler (Strictly verifies ID & Password)
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const userId = document.getElementById('loginUserId').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+
+      const users = getRegisteredUsers();
+      const matched = users.find((u) => u.userId.toLowerCase() === userId);
+
+      if (!matched) {
+        showAuthFeedback('User ID not found. Please Sign Up first.', 'error');
+        return;
+      }
+
+      if (matched.passwordHash !== btoa(password)) {
+        showAuthFeedback('Incorrect password. Login blocked.', 'error');
+        return;
+      }
+
+      const resolvedAvatar = matched.avatar || DEFAULT_SHUVO_AVATAR;
+      setActiveSession({
+        fullName: matched.fullName,
+        userId: matched.userId,
+        avatar: resolvedAvatar
+      });
+
+      showAuthFeedback(`Verified! Welcome, ${matched.fullName}.`, 'success');
+      showToast(`Logged in as ${matched.fullName}`);
+
+      setTimeout(() => {
+        closeAuthModal();
+        document.getElementById('loginForm').reset();
+      }, 700);
+    });
+
+    function logoutUser() {
+      setActiveSession(null);
+      showToast('Logged out. Showing default portfolio view.');
+    }
+
+    function showAuthFeedback(msg, type) {
+      const box = document.getElementById('authFeedbackBox');
+      box.classList.remove('hidden', 'bg-red-50', 'border-red-400', 'text-red-900', 'bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+      if (type === 'error') {
+        box.classList.add('bg-red-50', 'border-red-400', 'text-red-900');
+      } else {
+        box.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+      }
+      box.textContent = msg;
+    }
+
+    function openAuthModal(tab = 'login') {
+      const modal = document.getElementById('authModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('authFeedbackBox').classList.add('hidden');
+      switchAuthTab(tab);
+      setTimeout(resizeModal3D, 50);
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('loginForm');
+      const signupForm = document.getElementById('signupForm');
+      const tabLoginBtn = document.getElementById('tabLoginBtn');
+      const tabSignupBtn = document.getElementById('tabSignupBtn');
+      document.getElementById('authFeedbackBox').classList.add('hidden');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+        tabLoginBtn.classList.add('border-ink', 'font-bold', 'text-ink');
+        tabLoginBtn.classList.remove('border-transparent', 'text-graphite');
+        tabSignupBtn.classList.remove('border-ink', 'font-bold', 'text-ink');
+        tabSignupBtn.classList.add('border-transparent', 'text-graphite');
+      } else {
+        signupForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        tabSignupBtn.classList.add('border-ink', 'font-bold', 'text-ink');
+        tabSignupBtn.classList.remove('border-transparent', 'text-graphite');
+        tabLoginBtn.classList.remove('border-ink', 'font-bold', 'text-ink');
+        tabLoginBtn.classList.add('border-transparent', 'text-graphite');
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       3. REGISTERED USER IDs INSPECTOR MODAL
+       --------------------------------------------------------------------- */
+    function openRegistryModal() {
+      const users = getRegisteredUsers();
+      const tbody = document.getElementById('registryTableBody');
+      tbody.innerHTML = users
+        .map(
+          (u, idx) => `
+          <tr class="hover:bg-paper/70">
+            <td class="p-3 text-graphite">${idx + 1}</td>
+            <td class="p-3">
+              <img src="${u.avatar || DEFAULT_SHUVO_AVATAR}" onerror="this.src='https://placehold.co/60x60/EFECE4/181817?text=ID'" alt="${u.fullName}" class="w-8 h-8 rounded-full object-cover border border-hairline" />
+            </td>
+            <td class="p-3 font-semibold text-ink">${u.fullName}</td>
+            <td class="p-3 text-brass">@${u.userId}</td>
+            <td class="p-3 text-graphite">${u.createdAt}</td>
+          </tr>
+        `
+        )
+        .join('');
+
+      const modal = document.getElementById('registryModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRegistryModal() {
+      const modal = document.getElementById('registryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyRegistryJSON() {
+      const users = getRegisteredUsers().map(({ fullName, userId, createdAt }) => ({
+        fullName,
+        userId,
+        createdAt
+      }));
+      const textArea = document.createElement('textarea');
+      textArea.value = JSON.stringify(users, null, 2);
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+      showToast('Registered User IDs copied to clipboard.');
+    }
+
+    /* ---------------------------------------------------------------------
+       4. 3-LINE SIDE DRAWER CONTROLS (#menuBtn + #navDrawer + ESCAPE)
+       --------------------------------------------------------------------- */
+    const openDrawerBtn = document.getElementById('menuBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const sideDrawer = document.getElementById('navDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    let drawerCloseTimer = null;
+
+    function isDrawerOpen() {
+      return openDrawerBtn && openDrawerBtn.getAttribute('aria-expanded') === 'true';
+    }
+
+    function openDrawer() {
+      if (!sideDrawer || !drawerBackdrop || !openDrawerBtn) return;
+      if (drawerCloseTimer) {
+        clearTimeout(drawerCloseTimer);
+        drawerCloseTimer = null;
+      }
+      drawerBackdrop.classList.remove('hidden');
+      openDrawerBtn.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => {
+        drawerBackdrop.classList.remove('opacity-0');
+        sideDrawer.classList.remove('-translate-x-full');
+      });
+    }
+
+    function closeDrawer() {
+      if (!sideDrawer || !drawerBackdrop || !openDrawerBtn) return;
+      openDrawerBtn.setAttribute('aria-expanded', 'false');
+      drawerBackdrop.classList.add('opacity-0');
+      sideDrawer.classList.add('-translate-x-full');
+      drawerCloseTimer = setTimeout(() => {
+        drawerBackdrop.classList.add('hidden');
+      }, 280);
+    }
+
+    function toggleDrawer() {
+      if (isDrawerOpen()) {
+        closeDrawer();
+      } else {
+        openDrawer();
+      }
+    }
+
+    openDrawerBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleDrawer();
+    });
+
+    closeDrawerBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeDrawer();
+    });
+
+    drawerBackdrop.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeDrawer();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isDrawerOpen()) {
+        closeDrawer();
+      }
+    });
+
+    /* ---------------------------------------------------------------------
+       5. PROFILE PORTRAIT UPLOADER
+       --------------------------------------------------------------------- */
+    const profilePhotoInput = document.getElementById('profilePhotoInput');
+
+    function loadSavedAvatar() {
+      applyDynamicMemberIdentity();
+    }
+
+    profilePhotoInput.addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const dataUrl = event.target.result;
+        const session = getActiveSession();
+        if (session) {
+          session.avatar = dataUrl;
+          setActiveSession(session);
+          const users = getRegisteredUsers().map((u) =>
+            u.userId === session.userId ? { ...u, avatar: dataUrl } : u
+          );
+          saveRegisteredUsers(users);
+          showToast('Your member photo has been updated.');
+        } else {
+          try {
+            localStorage.setItem(STORAGE_AVATAR_KEY, dataUrl);
+            applyDynamicMemberIdentity();
+            showToast('Developer portrait updated.');
+          } catch (err) {
+            document.getElementById('mainProfileImg').src = dataUrl;
+            document.getElementById('drawerAvatarImg').src = dataUrl;
+            showToast('Portrait updated for current session.');
+          }
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    /* ---------------------------------------------------------------------
+       6. TRAVEL CHRONICLES GALLERY (BANGLADESH DESTINATIONS)
+       --------------------------------------------------------------------- */
+    const defaultPlaces = [
+      {
+        id: 'coxs-bazar',
+        title: "Cox's Bazar Sea Beach",
+        date: 'Winter 2025',
+        region: 'Coast',
+        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+        description:
+          'Walking along the long sandy shoreline at sunset, listening to the Bay of Bengal waves, and capturing golden horizon views.'
+      },
+      {
+        id: 'sajek-valley',
+        title: 'Sajek Valley',
+        date: 'Autumn 2025',
+        region: 'Hills',
+        image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
+        description:
+          'Morning clouds drifting across the hilltops of Sajek, cool mountain air, and quiet ridge viewpoints overlooking lush green valleys.'
+      },
+      {
+        id: 'sylhet-tea-hills',
+        title: 'Sylhet & Sreemangal Tea Gardens',
+        date: 'Monsoon 2025',
+        region: 'Hills',
+        image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80',
+        description:
+          'Rolling emerald tea estates, misty morning trails, and peaceful green slopes across Sylhet and Sreemangal.'
+      },
+      {
+        id: 'rangamati-kাপ্তাই',
+        title: 'Rangamati & Kaptai Lake',
+        date: 'Spring 2025',
+        region: 'Wetlands',
+        image: 'https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=800&q=80',
+        description:
+          'Gliding across calm blue waters surrounded by wooded hills and hanging bridges in Rangamati.'
+      },
+      {
+        id: 'bandarban-nilgiri',
+        title: 'Bandarban & Nilgiri Hills',
+        date: 'Winter 2024',
+        region: 'Hills',
+        image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80',
+        description:
+          'High winding mountain roads, panoramic cloud layers, and tranquil hill stations in Bandarban.'
+      },
+      {
+        id: 'kuakata-coast',
+        title: 'Kuakata Sunrise & Sunset Coast',
+        date: 'Late 2024',
+        region: 'Coast',
+        image: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=800&q=80',
+        description:
+          'A calm coastal escape in Patuakhali known for wide beaches, fishing boats, and open sea horizons.'
+      }
+    ];
+
+    let activeRegionFilter = 'all';
+
+    function getPlaces() {
+      try {
+        const raw = localStorage.getItem(STORAGE_PLACES_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_PLACES_KEY, JSON.stringify(defaultPlaces));
+          return defaultPlaces;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return defaultPlaces;
+      }
+    }
+
+    function savePlaces(places) {
+      localStorage.setItem(STORAGE_PLACES_KEY, JSON.stringify(places));
+    }
+
+    function filterTravel(region) {
+      activeRegionFilter = region;
+      document.querySelectorAll('.region-filter-btn').forEach((btn) => {
+        if (btn.dataset.region === region) {
+          btn.classList.add('bg-ink', 'text-paper');
+          btn.classList.remove('bg-white', 'border', 'border-hairline');
+        } else {
+          btn.classList.remove('bg-ink', 'text-paper');
+          btn.classList.add('bg-white', 'border', 'border-hairline');
+        }
+      });
+      renderTravelGrid();
+    }
+
+    function renderTravelGrid() {
+      const grid = document.getElementById('vromonGrid');
+      if (!grid) return;
+      const allPlaces = getPlaces();
+      const filtered =
+        activeRegionFilter === 'all'
+          ? allPlaces
+          : allPlaces.filter((p) => p.region === activeRegionFilter);
+
+      grid.innerHTML = filtered
+        .map(
+          (place, index) => `
+          <article class="pencil-frame bg-white p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between text-xs font-mono text-graphite">
+                <span class="uppercase tracking-widest text-brass font-bold">LOG #0${index + 1} // ${place.region.toUpperCase()}</span>
+                <span>${place.date}</span>
+              </div>
+
+              <div class="overflow-hidden rounded-xl aspect-[16/10] bg-paperDark border border-hairline">
+                <img
+                  src="${place.image}"
+                  onerror="this.src='https://placehold.co/800x500/EFECE4/181817?text=${encodeURIComponent(place.title)}'"
+                  alt="${place.title}"
+                  class="w-full h-full object-cover hover:scale-105 transition duration-700"
+                />
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">${place.title}</h3>
+              <p class="font-serif text-lg text-graphite leading-relaxed">${place.description}</p>
+            </div>
+
+            <div class="pt-3 border-t border-hairline flex items-center justify-between">
+              <span class="font-pencil text-lg text-brass">Bangladesh Field Note</span>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-graphite">ARCHIVED</span>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function toggleAddPlaceForm() {
+      const form = document.getElementById('addPlaceForm');
+      form.classList.toggle('hidden');
+    }
+
+    document.getElementById('addPlaceForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const title = document.getElementById('placeTitleInput').value.trim();
+      const date = document.getElementById('placeDateInput').value.trim();
+      const region = document.getElementById('placeRegionInput').value;
+      const description = document.getElementById('placeDescInput').value.trim();
+      const fileInput = document.getElementById('placeImageInput');
+
+      if (!title || !date || !description) return;
+
+      const createEntry = (imgSrc) => {
+        const places = getPlaces();
+        places.unshift({
+          id: 'place-' + Date.now(),
+          title,
+          date,
+          region,
+          image:
+            imgSrc ||
+            'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
+          description
+        });
+        savePlaces(places);
+        renderTravelGrid();
+        document.getElementById('addPlaceForm').reset();
+        toggleAddPlaceForm();
+        showToast(`Added "${title}" to Travel Chronicles.`);
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (ev) => createEntry(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        createEntry(null);
+      }
+    });
+
+    /* ---------------------------------------------------------------------
+       7. TOAST UTILITY
+       --------------------------------------------------------------------- */
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    /* ---------------------------------------------------------------------
+       8. INTERACTIVE WIREFRAME SPECIMENS (THREE.JS)
+       --------------------------------------------------------------------- */
+    const PAGE_TITLES = {
+      profile: 'My Profile',
+      travel: 'Travel Chronicles',
+      experience: 'My Experience',
+      contact: 'My Details & Contact'
+    };
+
+    function navigateTo(pageKey) {
+      if (!PAGE_TITLES[pageKey]) pageKey = 'profile';
+
+      // Hide all pages, show target page
+      document.querySelectorAll('.page-view').forEach((el) => {
+        el.classList.remove('active');
+      });
+      const targetEl = document.getElementById(`page-${pageKey}`);
+      if (targetEl) targetEl.classList.add('active');
+
+      // Update header breadcrumb label
+      const labelEl = document.getElementById('activePageLabel');
+      if (labelEl) labelEl.textContent = PAGE_TITLES[pageKey];
+
+      // Highlight active desktop nav pill
+      document.querySelectorAll('.top-nav-pill').forEach((btn) => {
+        if (btn.dataset.nav === pageKey) {
+          btn.classList.add('bg-ink', 'text-paper');
+          btn.classList.remove('text-graphite', 'hover:text-ink');
+        } else {
+          btn.classList.remove('bg-ink', 'text-paper');
+          btn.classList.add('text-graphite', 'hover:text-ink');
+        }
+      });
+
+      // Highlight active drawer menu button
+      document.querySelectorAll('.drawer-nav-item').forEach((btn) => {
+        if (btn.dataset.drawerNav === pageKey) {
+          btn.classList.add('bg-paperDark', 'border', 'border-brass/40');
+        } else {
+          btn.classList.remove('bg-paperDark', 'border', 'border-brass/40');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (pageKey === 'profile') {
+        setTimeout(resizeHero3D, 60);
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       2. MULTI-USER AUTHENTICATION & REGISTRY SYSTEM
+       --------------------------------------------------------------------- */
+    const STORAGE_USERS_KEY = 'shuvo_portfolio_users_en_v2';
+    const STORAGE_SESSION_KEY = 'shuvo_portfolio_session_en_v2';
+    const STORAGE_PLACES_KEY = 'shuvo_portfolio_places_en_v2';
+    const STORAGE_AVATAR_KEY = 'shuvo_portfolio_avatar_en_v2';
+
+    const defaultUsers = [
+      {
+        fullName: 'Sahariya Islam Shuvo',
+        userId: 'shuvo',
+        passwordHash: btoa('shuvo123'),
+        createdAt: '2026-01-01 09:00'
+      }
+    ];
+
+    function getRegisteredUsers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_USERS_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(defaultUsers));
+          return defaultUsers;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return defaultUsers;
+      }
+    }
+
+    function saveRegisteredUsers(users) {
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+      updateUserCountBadge();
+    }
+
+    function getActiveSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setActiveSession(userObj) {
+      if (userObj) {
+        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(userObj));
+      } else {
+        localStorage.removeItem(STORAGE_SESSION_KEY);
+      }
+      renderAuthUI();
+    }
+
+    function updateUserCountBadge() {
+      const badge = document.getElementById('userCountBadge');
+      if (badge) badge.textContent = getRegisteredUsers().length;
+    }
+
+    function renderAuthUI() {
+      const session = getActiveSession();
+      const loggedOutEl = document.getElementById('authHeaderLoggedOut');
+      const loggedInEl = document.getElementById('authHeaderLoggedIn');
+      const headerUserName = document.getElementById('headerUserName');
+
+      updateUserCountBadge();
+
+      if (session) {
+        loggedOutEl.classList.add('hidden');
+        loggedInEl.classList.remove('hidden');
+        loggedInEl.classList.add('flex');
+        headerUserName.textContent = session.fullName;
+      } else {
+        loggedOutEl.classList.remove('hidden');
+        loggedInEl.classList.add('hidden');
+        loggedInEl.classList.remove('flex');
+      }
+    }
+
+    // Sign Up Handler
+    document.getElementById('signupForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const fullName = document.getElementById('signupFullName').value.trim();
+      const userId = document.getElementById('signupUserId').value.trim().toLowerCase();
+      const password = document.getElementById('signupPassword').value;
+
+      if (!fullName || !userId || !password) return;
+
+      const users = getRegisteredUsers();
+      if (users.some((u) => u.userId.toLowerCase() === userId)) {
+        showAuthFeedback('This User ID is already registered. Please choose a unique ID.', 'error');
+        return;
+      }
+
+      const formattedDate = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      const newUser = {
+        fullName,
+        userId,
+        passwordHash: btoa(password),
+        createdAt: formattedDate
+      };
+
+      users.push(newUser);
+      saveRegisteredUsers(users);
+      setActiveSession({ fullName: newUser.fullName, userId: newUser.userId });
+
+      showAuthFeedback(`Account created! ID "${userId}" is now registered.`, 'success');
+      showToast(`Welcome ${fullName}! Account verified.`);
+
+      setTimeout(() => {
+        closeAuthModal();
+        document.getElementById('signupForm').reset();
+      }, 850);
+    });
+
+    // Log In Handler
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const userId = document.getElementById('loginUserId').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+
+      const users = getRegisteredUsers();
+      const matched = users.find((u) => u.userId.toLowerCase() === userId);
+
+      if (!matched) {
+        showAuthFeedback('User ID not found. Please Sign Up to create an account.', 'error');
+        return;
+      }
+
+      if (matched.passwordHash !== btoa(password)) {
+        showAuthFeedback('Incorrect password. Access denied.', 'error');
+        return;
+      }
+
+      setActiveSession({ fullName: matched.fullName, userId: matched.userId });
+      showAuthFeedback(`Verified! Welcome back, ${matched.fullName}.`, 'success');
+      showToast(`Signed in as ${matched.fullName}`);
+
+      setTimeout(() => {
+        closeAuthModal();
+        document.getElementById('loginForm').reset();
+      }, 750);
+    });
+
+    function logoutUser() {
+      setActiveSession(null);
+      showToast('Signed out successfully.');
+    }
+
+    function showAuthFeedback(msg, type) {
+      const box = document.getElementById('authFeedbackBox');
+      box.classList.remove('hidden', 'bg-red-50', 'border-red-400', 'text-red-900', 'bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+      if (type === 'error') {
+        box.classList.add('bg-red-50', 'border-red-400', 'text-red-900');
+      } else {
+        box.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+      }
+      box.textContent = msg;
+    }
+
+    function openAuthModal(tab = 'login') {
+      const modal = document.getElementById('authModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('authFeedbackBox').classList.add('hidden');
+      switchAuthTab(tab);
+      setTimeout(resizeModal3D, 50);
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('loginForm');
+      const signupForm = document.getElementById('signupForm');
+      const tabLoginBtn = document.getElementById('tabLoginBtn');
+      const tabSignupBtn = document.getElementById('tabSignupBtn');
+      document.getElementById('authFeedbackBox').classList.add('hidden');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+        tabLoginBtn.classList.add('border-ink', 'font-bold', 'text-ink');
+        tabLoginBtn.classList.remove('border-transparent', 'text-graphite');
+        tabSignupBtn.classList.remove('border-ink', 'font-bold', 'text-ink');
+        tabSignupBtn.classList.add('border-transparent', 'text-graphite');
+      } else {
+        signupForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        tabSignupBtn.classList.add('border-ink', 'font-bold', 'text-ink');
+        tabSignupBtn.classList.remove('border-transparent', 'text-graphite');
+        tabLoginBtn.classList.remove('border-ink', 'font-bold', 'text-ink');
+        tabLoginBtn.classList.add('border-transparent', 'text-graphite');
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       3. REGISTERED USER IDs INSPECTOR MODAL
+       --------------------------------------------------------------------- */
+    function openRegistryModal() {
+      const users = getRegisteredUsers();
+      const tbody = document.getElementById('registryTableBody');
+      tbody.innerHTML = users
+        .map(
+          (u, idx) => `
+          <tr class="hover:bg-paper/70">
+            <td class="p-3 text-graphite">${idx + 1}</td>
+            <td class="p-3 font-semibold text-ink">${u.fullName}</td>
+            <td class="p-3 text-brass">${u.userId}</td>
+            <td class="p-3 text-graphite">${u.createdAt}</td>
+          </tr>
+        `
+        )
+        .join('');
+
+      const modal = document.getElementById('registryModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRegistryModal() {
+      const modal = document.getElementById('registryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyRegistryJSON() {
+      const users = getRegisteredUsers().map(({ fullName, userId, createdAt }) => ({
+        fullName,
+        userId,
+        createdAt
+      }));
+      const textArea = document.createElement('textarea');
+      textArea.value = JSON.stringify(users, null, 2);
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+      showToast('Registered User IDs copied to clipboard.');
+    }
+
+    /* ---------------------------------------------------------------------
+       4. 3-LINE SIDE DRAWER CONTROLS
+       --------------------------------------------------------------------- */
+    const openDrawerBtn = document.getElementById('openDrawerBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const sideDrawer = document.getElementById('sideDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+    function openDrawer() {
+      drawerBackdrop.classList.remove('hidden');
+      setTimeout(() => {
+        drawerBackdrop.classList.remove('opacity-0');
+        sideDrawer.classList.remove('-translate-x-full');
+      }, 10);
+    }
+
+    function closeDrawer() {
+      drawerBackdrop.classList.add('opacity-0');
+      sideDrawer.classList.add('-translate-x-full');
+      setTimeout(() => {
+        drawerBackdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    openDrawerBtn.addEventListener('click', openDrawer);
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    /* ---------------------------------------------------------------------
+       5. PROFILE PORTRAIT UPLOADER
+       --------------------------------------------------------------------- */
+    const profilePhotoInput = document.getElementById('profilePhotoInput');
+    const mainProfileImg = document.getElementById('mainProfileImg');
+    const drawerAvatarImg = document.getElementById('drawerAvatarImg');
+
+    function loadSavedAvatar() {
+      const saved = localStorage.getItem(STORAGE_AVATAR_KEY);
+      if (saved) {
+        mainProfileImg.src = saved;
+        drawerAvatarImg.src = saved;
+      }
+    }
+
+    profilePhotoInput.addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const dataUrl = event.target.result;
+        mainProfileImg.src = dataUrl;
+        drawerAvatarImg.src = dataUrl;
+        try {
+          localStorage.setItem(STORAGE_AVATAR_KEY, dataUrl);
+          showToast('Profile portrait updated.');
+        } catch (err) {
+          showToast('Portrait updated for current session.');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    /* ---------------------------------------------------------------------
+       4. 3-LINE SIDE DRAWER CONTROLS (RELIABLE CLICK + TOUCH + ESCAPE)
+       --------------------------------------------------------------------- */
+    const openDrawerBtn = document.getElementById('openDrawerBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const sideDrawer = document.getElementById('sideDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    let drawerCloseTimer = null;
+
+    function openDrawer() {
+      if (drawerCloseTimer) {
+        clearTimeout(drawerCloseTimer);
+        drawerCloseTimer = null;
+      }
+      drawerBackdrop.classList.remove('hidden');
+      sideDrawer.classList.remove('hidden');
+      openDrawerBtn.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => {
+        drawerBackdrop.classList.remove('opacity-0');
+        sideDrawer.classList.remove('-translate-x-full');
+      });
+    }
+
+    function closeDrawer() {
+      openDrawerBtn.setAttribute('aria-expanded', 'false');
+      drawerBackdrop.classList.add('opacity-0');
+      sideDrawer.classList.add('-translate-x-full');
+      drawerCloseTimer = setTimeout(() => {
+        drawerBackdrop.classList.add('hidden');
+      }, 280);
+    }
+
+    function toggleDrawer() {
+      const isOpen = openDrawerBtn.getAttribute('aria-expanded') === 'true';
+      if (isOpen) {
+        closeDrawer();
+      } else {
+        openDrawer();
+      }
+    }
+
+    openDrawerBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleDrawer();
+    });
+
+    closeDrawerBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeDrawer();
+    });
+
+    drawerBackdrop.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeDrawer();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && openDrawerBtn.getAttribute('aria-expanded') === 'true') {
+        closeDrawer();
+      }
+    });
+
+    /* ---------------------------------------------------------------------
+       7. TOAST UTILITY
+       --------------------------------------------------------------------- */
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    /* ---------------------------------------------------------------------
+       8. INTERACTIVE 3D THREE.JS SCIENTIFIC GEOMETRIC SCULPTURES
+       --------------------------------------------------------------------- */
+    let heroScene, heroCamera, heroRenderer, heroMesh, heroOuterMesh;
+    let modalScene, modalCamera, modalRenderer, modalMesh;
+
+    function initHero3D() {
+      const container = document.getElementById('threeCanvasContainer');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const width = container.clientWidth || 340;
+      const height = container.clientHeight || 340;
+
+      heroScene = new THREE.Scene();
+      heroCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+      heroCamera.position.z = 4.2;
+
+      heroRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      heroRenderer.setSize(width, height);
+      heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(heroRenderer.domElement);
+
+      // Inner Brass Polyhedron
+      const coreGeo = new THREE.IcosahedronGeometry(1.15, 1);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: 0x8C7A5B,
+        wireframe: true
+      });
+      heroMesh = new THREE.Mesh(coreGeo, coreMat);
+      heroScene.add(heroMesh);
+
+      // Outer Graphite Pencil-Line Cage
+      const outerGeo = new THREE.DodecahedronGeometry(1.55, 0);
+      const outerMat = new THREE.MeshBasicMaterial({
+        color: 0x181817,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.42
+      });
+      heroOuterMesh = new THREE.Mesh(outerGeo, outerMat);
+      heroScene.add(heroOuterMesh);
+
+      // Orbital Ring
+      const ringGeo = new THREE.TorusGeometry(1.95, 0.012, 16, 100);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0x8C7A5B });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 3;
+      heroOuterMesh.add(ring);
+
+      const light = new THREE.DirectionalLight(0xffffff, 1);
+      light.position.set(3, 5, 4);
+      heroScene.add(light);
+      heroScene.add(new THREE.AmbientLight(0xffffff, 0.7));
+
+      // Interactive Drag Rotation
+      let isDragging = false;
+      let prevX = 0;
+      let prevY = 0;
+
+      const onDown = (x, y) => { isDragging = true; prevX = x; prevY = y; };
+      const onMove = (x, y) => {
+        if (!isDragging) return;
+        const dx = x - prevX;
+        const dy = y - prevY;
+        heroMesh.rotation.y += dx * 0.012;
+        heroMesh.rotation.x += dy * 0.012;
+        heroOuterMesh.rotation.y -= dx * 0.008;
+        heroOuterMesh.rotation.x -= dy * 0.008;
+        prevX = x;
+        prevY = y;
+      };
+      const onUp = () => { isDragging = false; };
+
+      container.addEventListener('mousedown', (e) => onDown(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', onUp);
+
+      container.addEventListener('touchstart', (e) => {
+        if (e.touches[0]) onDown(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      container.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      container.addEventListener('touchend', onUp);
+    }
+
+    function resizeHero3D() {
+      const container = document.getElementById('threeCanvasContainer');
+      if (!container || !heroRenderer || !heroCamera) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w > 0 && h > 0) {
+        heroCamera.aspect = w / h;
+        heroCamera.updateProjectionMatrix();
+        heroRenderer.setSize(w, h);
+      }
+    }
+
+    function initModal3D() {
+      const container = document.getElementById('modal3dContainer');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const width = container.clientWidth || 200;
+      const height = container.clientHeight || 180;
+
+      modalScene = new THREE.Scene();
+      modalCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+      modalCamera.position.z = 3.8;
+
+      modalRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      modalRenderer.setSize(width, height);
+      modalRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(modalRenderer.domElement);
+
+      const geo = new THREE.OctahedronGeometry(1.25, 1);
+      const mat = new THREE.MeshBasicMaterial({
+        color: 0x181817,
+        wireframe: true
+      });
+      modalMesh = new THREE.Mesh(geo, mat);
+      modalScene.add(modalMesh);
+    }
+
+    function resizeModal3D() {
+      const container = document.getElementById('modal3dContainer');
+      if (!container || !modalRenderer || !modalCamera) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w > 0 && h > 0) {
+        modalCamera.aspect = w / h;
+        modalCamera.updateProjectionMatrix();
+        modalRenderer.setSize(w, h);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      resizeHero3D();
+      resizeModal3D();
+    });
+
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      if (heroMesh && heroOuterMesh && heroRenderer) {
+        heroMesh.rotation.y += 0.004;
+        heroMesh.rotation.x += 0.002;
+        heroOuterMesh.rotation.y -= 0.0025;
+        heroRenderer.render(heroScene, heroCamera);
+      }
+      if (modalMesh && modalRenderer) {
+        modalMesh.rotation.y += 0.01;
+        modalMesh.rotation.x += 0.006;
+        modalRenderer.render(modalScene, modalCamera);
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       9. INITIALIZATION ON WINDOW LOAD
+       --------------------------------------------------------------------- */
+    window.onload = function () {
+      loadSavedAvatar();
+      renderAuthUI();
+      renderTravelGrid();
+      navigateTo('profile');
+      initHero3D();
+      initModal3D();
+      animate3D();
+    };
+  </script>
+</body>
+</html>
+```
