@@ -3,16 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sahariya Islam Shuvo</title>
-  <meta name="description" content="Personal portfolio of Sahariya Islam Shuvo — Developer, Field Researcher, Entrepreneur & Traveler." />
+  <title>Sahariya Islam Shuvo — Portfolio</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', '"Hind Siliguri"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#f7f5f0',
+            obsidian: '#11100e',
+            gold: '#b88b3a',
+            goldBright: '#c89d4c',
+          }
+        }
+      }
+    };
+  </script>
 
-  <!-- Editorial Serif + Clean Sans + Bangla Fonts -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -21,51 +42,23 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['Cormorant Garamond', 'Playfair Display', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'Hind Siliguri', 'sans-serif'],
-            bangla: ['Hind Siliguri', 'Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            ivory: '#f6f3ed',
-            cardSurface: '#fbf9f5',
-            warmStone: '#e2dcd0',
-            deepInk: '#191816',
-            mutedSlate: '#5b564f',
-            darkBase: '#11100e',
-            darkCard: '#1b1916',
-            darkBorder: '#2e2a25',
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
+    /* Base Editorial Palette & Typography */
     html {
       scroll-behavior: smooth;
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
-      background-color: #f6f3ed;
+      background-color: #f7f5f0;
       color: #191816;
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
       overflow-x: hidden;
-      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     html.dark body {
       background-color: #11100e;
       color: #f3efe6;
-    }
-
-    body.intro-locked {
-      overflow: hidden;
     }
 
     .font-editorial {
@@ -80,317 +73,323 @@
       font-weight: 700;
     }
 
-    /* Subtle softly faded watermark behind hero */
+    /* Softly faded background watermark behind the hero */
     .hero-watermark {
+      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
       opacity: 0.065;
-      filter: blur(2.2px);
+      filter: blur(2.4px);
       user-select: none;
       pointer-events: none;
+      white-space: nowrap;
+      line-height: 0.95;
     }
 
     html.dark .hero-watermark {
       opacity: 0.06;
     }
 
-    /* 3D Welcome Screen Depth & Motion */
-    #introOverlay {
-      perspective: 1200px;
-      transform-style: preserve-3d;
+    /* Seamless edge-blended hero portrait frame */
+    .portrait-blend-wrap {
+      position: relative;
+      border-radius: 1.75rem;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, rgba(200, 157, 76, 0.16), rgba(184, 139, 58, 0.03) 70%, transparent 100%);
     }
 
-    .intro-3d-stage {
-      transform-style: preserve-3d;
-      animation: introTilt3D 4s ease-in-out infinite;
+    .portrait-blend-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to top, #f7f5f0 0%, rgba(247, 245, 240, 0.45) 18%, transparent 45%),
+        linear-gradient(to right, #f7f5f0 0%, transparent 10%, transparent 90%, #f7f5f0 100%),
+        linear-gradient(to bottom, #f7f5f0 0%, transparent 10%);
     }
 
-    .intro-3d-heading {
-      transform-style: preserve-3d;
-      text-shadow:
-        0 1px 0 rgba(214, 206, 192, 0.95),
-        0 2px 0 rgba(190, 180, 162, 0.9),
-        0 3px 0 rgba(164, 152, 134, 0.85),
-        0 4px 0 rgba(138, 126, 108, 0.8),
-        0 16px 38px rgba(25, 24, 22, 0.22);
+    html.dark .portrait-blend-wrap::after {
+      background:
+        linear-gradient(to top, #11100e 0%, rgba(17, 16, 14, 0.5) 18%, transparent 45%),
+        linear-gradient(to right, #11100e 0%, transparent 10%, transparent 90%, #11100e 100%),
+        linear-gradient(to bottom, #11100e 0%, transparent 10%);
     }
 
-    @keyframes introTilt3D {
-      0%, 100% {
-        transform: rotateX(8deg) rotateY(-8deg) translateZ(12px);
-      }
-      50% {
-        transform: rotateX(11deg) rotateY(8deg) translateZ(24px);
-      }
+    #heroPortraitCanvas,
+    #heroPortraitImg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
     }
 
-    /* Seamless edge-blended portrait container */
-    .portrait-blend-mask {
-      mask-image: radial-gradient(ellipse 76% 80% at 50% 46%, #000 58%, rgba(0, 0, 0, 0.55) 78%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 76% 80% at 50% 46%, #000 58%, rgba(0, 0, 0, 0.55) 78%, transparent 100%);
-      transition: transform 0.45s ease;
+    /* Subtle editorial card surface */
+    .editorial-card {
+      background-color: #fbf9f5;
+      border: 1px solid #e5dfd3;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .portrait-frame:hover .portrait-blend-mask {
-      transform: scale(1.025);
+    .editorial-card:hover {
+      border-color: rgba(184, 139, 58, 0.55);
+      box-shadow: 0 14px 36px -18px rgba(25, 24, 22, 0.18);
     }
 
-    .glass-bar {
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    html.dark .editorial-card {
+      background-color: #181613;
+      border-color: #2b2722;
     }
 
-    /* Ultra-Premium Editorial Auth Card & Hairline Accents */
-    .editorial-auth-surface {
-      background: rgba(255, 253, 249, 0.94);
-      border: 1px solid rgba(28, 25, 23, 0.12);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 28px 70px -18px rgba(25, 24, 22, 0.24), 0 0 0 1px rgba(154, 116, 50, 0.08) inset;
-    }
-
-    html.dark .editorial-auth-surface {
-      background: rgba(27, 25, 22, 0.94);
-      border: 1px solid rgba(245, 242, 236, 0.14);
-      box-shadow: 0 30px 75px -18px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(200, 157, 84, 0.12) inset;
-    }
-
-    .editorial-input {
-      background-color: rgba(245, 242, 236, 0.78);
-      border: 1px solid rgba(28, 25, 23, 0.12);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-
-    html.dark .editorial-input {
-      background-color: rgba(17, 16, 14, 0.78);
-      border: 1px solid rgba(245, 242, 236, 0.14);
-    }
-
-    .editorial-input:focus {
-      outline: none;
-      border-color: #9a7432;
-      box-shadow: 0 0 0 3px rgba(154, 116, 50, 0.15);
-    }
-
-    html.dark .editorial-input:focus {
-      border-color: #c89d54;
-      box-shadow: 0 0 0 3px rgba(200, 157, 84, 0.18);
-    }
-
-    .gold-accent-btn {
-      background: linear-gradient(135deg, #9a7432 0%, #b4893e 100%);
-      color: #fffdf9;
-      box-shadow: 0 10px 24px -8px rgba(154, 116, 50, 0.45);
-      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    html.dark .gold-accent-btn {
-      background: linear-gradient(135deg, #c89d54 0%, #ad823b 100%);
-      color: #11100e;
-      box-shadow: 0 12px 26px -8px rgba(200, 157, 84, 0.35);
-    }
-
-    .gold-accent-btn:hover {
-      filter: brightness(1.05);
-      transform: translateY(-1px);
-    }
-
-    .seg-pill-indicator {
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    html.dark .editorial-card:hover {
+      border-color: rgba(200, 157, 76, 0.55);
+      box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.65);
     }
   </style>
 </head>
-<body class="intro-locked antialiased selection:bg-[#191816] selection:text-[#f6f3ed] dark:selection:bg-[#f3efe6] dark:selection:text-[#11100e]">
+<body class="antialiased selection:bg-[#b88b3a]/25 selection:text-[#191816] dark:selection:text-[#f3efe6]">
 
-  <!-- ===================================================================== -->
-  <!-- 1. 3D WELCOME OVERLAY (AUTO-REMOVES AFTER 4 SECONDS OR ON SKIP)      -->
-  <!-- ===================================================================== -->
-  <div id="introOverlay" role="dialog" aria-modal="true" aria-label="3D Welcome Screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f6f3ed]/98 dark:bg-[#11100e]/98 text-[#191816] dark:text-[#f3efe6] px-5">
-    <div class="pointer-events-none absolute inset-0 overflow-hidden">
-      <div class="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#e2dcd0]/70 dark:bg-[#2e2a25]/50 blur-3xl"></div>
-      <div class="absolute bottom-10 right-1/5 h-80 w-80 rounded-full bg-[#d8d0c1]/60 dark:bg-[#25221e]/50 blur-3xl"></div>
-    </div>
-
-    <div class="intro-3d-stage relative z-10 flex flex-col items-center text-center max-w-3xl">
-      <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-[#e2dcd0] dark:border-[#2e2a25] bg-[#fbf9f5] dark:bg-[#1b1916] px-4 py-1.5 kicker-label text-[#5b564f] dark:text-[#b8b0a4]">
-        <span class="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
-        <span>Sahariya Islam Shuvo</span>
-      </div>
-
-      <h1 class="intro-3d-heading font-editorial text-5xl sm:text-7xl md:text-8xl font-bold tracking-[0.08em] text-[#191816] dark:text-[#f3efe6] select-none">
-        3D WELCOME
-      </h1>
-
-      <p class="mt-4 font-editorial italic text-2xl sm:text-3xl text-[#5b564f] dark:text-[#c7bfb2]">
-        Sahariya Islam Shuvo
-      </p>
-
-      <div class="mt-8 flex items-center justify-center gap-3">
-        <button
-          type="button"
-          id="skipIntroBtn"
-          onclick="closeIntroScreen()"
-          class="rounded-full border border-[#191816]/20 dark:border-[#f3efe6]/20 bg-[#191816] dark:bg-[#f3efe6] text-[#f6f3ed] dark:text-[#11100e] hover:opacity-90 px-6 py-2.5 text-xs sm:text-sm font-bold tracking-wide transition-all cursor-pointer"
-        >
-          <span data-i18n="skip_intro">Skip Intro</span>
-        </button>
-      </div>
+  <!-- Non-blocking Toast Banner -->
+  <div
+    id="toastMessage"
+    role="status"
+    aria-live="polite"
+    class="fixed top-20 right-4 sm:right-6 z-50 hidden max-w-sm rounded-2xl border border-[#e5dfd3] dark:border-[#2b2722] bg-[#fbf9f5] dark:bg-[#181613] px-4 py-3 text-sm text-[#191816] dark:text-[#f3efe6] shadow-xl"
+  >
+    <div class="flex items-start gap-3">
+      <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#b88b3a] dark:bg-[#c89d4c]"></span>
+      <p id="toastText" class="leading-snug"></p>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toastNotice" class="fixed top-20 right-4 sm:right-6 z-40 hidden max-w-xs rounded-2xl border border-[#e2dcd0] dark:border-[#2e2a25] bg-[#fbf9f5] dark:bg-[#1b1916] text-[#191816] dark:text-[#f3efe6] px-4 py-3 shadow-lg">
-    <p id="toastMessage" class="text-xs sm:text-sm font-semibold"></p>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- 2. TOP NAVIGATION BAR                                                 -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-30 border-b border-[#e2dcd0] dark:border-[#2e2a25] bg-[#f6f3ed]/90 dark:bg-[#11100e]/90 glass-bar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-      <!-- Brand Name -->
-      <a href="#top" class="flex items-center gap-2.5 shrink-0">
-        <span class="h-9 w-9 rounded-full border border-[#e2dcd0] dark:border-[#2e2a25] bg-[#fbf9f5] dark:bg-[#1b1916] flex items-center justify-center font-editorial text-xl font-bold">
-          S
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 border-b border-[#e5dfd3]/90 dark:border-[#2b2722]/90 bg-[#f7f5f0]/90 dark:bg-[#11100e]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Name (No domain text) -->
+      <a href="#top" class="group flex items-baseline gap-2 shrink-0">
+        <span class="font-editorial text-2xl sm:text-[1.7rem] font-semibold tracking-tight text-[#191816] dark:text-[#f3efe6]">
+          Sahariya Islam
         </span>
-        <span class="font-editorial text-xl sm:text-2xl font-semibold tracking-tight">
-          Sahariya Islam Shuvo
+        <span class="hidden sm:inline-block font-editorial italic text-xl text-[#b88b3a] dark:text-[#c89d4c]">
+          Shuvo
         </span>
       </a>
 
-      <!-- Desktop Section Links -->
-      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-[#5b564f] dark:text-[#b8b0a4]">
-        <a href="#about" data-i18n="nav_about" class="hover:text-[#191816] dark:hover:text-[#f3efe6] transition-colors">About Me</a>
-        <a href="#projects" data-i18n="nav_projects" class="hover:text-[#191816] dark:hover:text-[#f3efe6] transition-colors">Projects</a>
-        <a href="#skills" data-i18n="nav_skills" class="hover:text-[#191816] dark:hover:text-[#f3efe6] transition-colors">Skills</a>
-        <a href="#education" data-i18n="nav_education" class="hover:text-[#191816] dark:hover:text-[#f3efe6] transition-colors">Education</a>
-        <a href="#gallery" data-i18n="nav_gallery" class="hover:text-[#191816] dark:hover:text-[#f3efe6] transition-colors">Gallery</a>
-        <a href="#contact" data-i18n="nav_contact" class="hover:text-[#191816] dark:hover:text-[#f3efe6] transition-colors">Contact</a>
+      <!-- Desktop Section Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-[#5a544a] dark:text-[#b6afa2]">
+        <a href="#about" data-i18n="nav_about" class="hover:text-[#b88b3a] dark:hover:text-[#c89d4c] transition-colors">About</a>
+        <a href="#projects" data-i18n="nav_projects" class="hover:text-[#b88b3a] dark:hover:text-[#c89d4c] transition-colors">Projects</a>
+        <a href="#skills" data-i18n="nav_skills" class="hover:text-[#b88b3a] dark:hover:text-[#c89d4c] transition-colors">Skills</a>
+        <a href="#gallery" data-i18n="nav_gallery" class="hover:text-[#b88b3a] dark:hover:text-[#c89d4c] transition-colors">Gallery</a>
+        <a href="#education" data-i18n="nav_education" class="hover:text-[#b88b3a] dark:hover:text-[#c89d4c] transition-colors">Education</a>
+        <a href="#contact" data-i18n="nav_contact" class="hover:text-[#b88b3a] dark:hover:text-[#c89d4c] transition-colors">Contact</a>
       </nav>
 
-      <!-- Right Controls: Visitor Counter, Language Toggle, Dark/Light Toggle, Compact Login / Sign Up Pill -->
-      <div class="flex items-center gap-2">
-        <div class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#e2dcd0] dark:border-[#2e2a25] bg-[#fbf9f5] dark:bg-[#1b1916] px-3 py-1.5 text-xs font-semibold text-[#5b564f] dark:text-[#c7bfb2]" title="Visitors">
-          <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-          <span id="visitorCounterTop" class="tabular-nums text-[#191816] dark:text-[#f3efe6]">1,240</span>
+      <!-- Utility Controls: Language, Theme, Visitor Pill, Compact Login Trigger -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Language Switcher -->
+        <button
+          id="langToggleBtn"
+          type="button"
+          onclick="toggleLanguage()"
+          class="rounded-full border border-[#dfd8ca] dark:border-[#2e2a24] bg-[#fbf9f5] dark:bg-[#181613] px-2.5 py-1.5 text-xs font-semibold tracking-wide text-[#191816] dark:text-[#f3efe6] hover:border-[#b88b3a] dark:hover:border-[#c89d4c] transition-colors cursor-pointer"
+          aria-label="Toggle Language"
+        >
+          <span id="langBadge">বাংলা</span>
+        </button>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          onclick="toggleTheme()"
+          class="flex h-8 w-8 items-center justify-center rounded-full border border-[#dfd8ca] dark:border-[#2e2a24] bg-[#fbf9f5] dark:bg-[#181613] text-[#191816] dark:text-[#f3efe6] hover:border-[#b88b3a] dark:hover:border-[#c89d4c] transition-colors cursor-pointer"
+          aria-label="Toggle Light or Dark Mode"
+        >
+          <i id="themeIcon" data-lucide="sun" class="h-4 w-4 text-[#b88b3a] dark:text-[#c89d4c]"></i>
+        </button>
+
+        <!-- Compact Visitor Counter Pill -->
+        <div
+          class="hidden sm:flex items-center gap-1.5 rounded-full border border-[#dfd8ca] dark:border-[#2e2a24] bg-[#fbf9f5] dark:bg-[#181613] px-3 py-1.5 text-xs text-[#5a544a] dark:text-[#b6afa2]"
+          title="Visitors"
+        >
+          <i data-lucide="eye" class="h-3.5 w-3.5 text-[#b88b3a] dark:text-[#c89d4c]"></i>
+          <span id="visitorCountNav" class="font-semibold text-[#191816] dark:text-[#f3efe6]">1,248</span>
         </div>
 
-        <button type="button" onclick="toggleLanguage()" class="rounded-full border border-[#e2dcd0] dark:border-[#2e2a25] bg-[#fbf9f5] dark:bg-[#1b1916] hover:border-[#5b564f] px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer">
-          <span id="langButtonText">বাংলা</span>
-        </button>
-
-        <button type="button" onclick="toggleTheme()" aria-label="Toggle Dark or Light Mode" class="rounded-full border border-[#e2dcd0] dark:border-[#2e2a25] bg-[#fbf9f5] dark:bg-[#1b1916] hover:border-[#5b564f] p-2 transition-colors cursor-pointer">
-          <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:block text-amber-300"></i>
-          <i data-lucide="moon" class="w-3.5 h-3.5 block dark:hidden text-[#191816]"></i>
-        </button>
-
-        <button type="button" id="authPillBtn" onclick="openAuthModal()" class="inline-flex items-center gap-1.5 rounded-full border border-[#9a7432]/35 dark:border-[#c89d54]/35 bg-[#fbf9f5] dark:bg-[#1b1916] text-[#191816] dark:text-[#f3efe6] hover:border-[#9a7432] dark:hover:border-[#c89d54] px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#9a7432] dark:bg-[#c89d54]"></span>
-          <span id="authPillLabel" data-i18n="auth_pill">Sign In</span>
-        </button>
-
-        <button type="button" onclick="toggleMobileNav()" aria-label="Toggle Menu" class="lg:hidden rounded-full border border-[#e2dcd0] dark:border-[#2e2a25] bg-[#fbf9f5] dark:bg-[#1b1916] p-2 cursor-pointer">
-          <i data-lucide="menu" class="w-4 h-4"></i>
-        </button>
+        <!-- Compact Login / Sign-Up Trigger -->
+        <a
+          id="authTriggerBtn"
+          href="#auth-portal"
+          onclick="focusAuthPanel(event)"
+          class="inline-flex items-center gap-1.5 rounded-full border border-[#b88b3a]/60 dark:border-[#c89d4c]/60 bg-[#b88b3a]/10 dark:bg-[#c89d4c]/15 px-3 py-1.5 text-xs font-semibold text-[#8c6420] dark:text-[#dfb768] hover:bg-[#b88b3a] hover:text-white dark:hover:bg-[#c89d4c] dark:hover:text-[#11100e] transition-colors"
+        >
+          <i data-lucide="user-check" class="h-3.5 w-3.5"></i>
+          <span id="authTriggerLabel" data-i18n="auth_login_short">Login</span>
+        </a>
       </div>
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobileNavDrawer" class="hidden lg:hidden border-t border-[#e2dcd0] dark:border-[#2e2a25] bg-[#fbf9f5] dark:bg-[#1b1916] px-4 py-4 space-y-2 text-sm font-medium">
-      <a href="#about" onclick="toggleMobileNav()" data-i18n="nav_about" class="block py-1.5 px-2 rounded-lg hover:bg-[#f6f3ed] dark:hover:bg-[#25221e]">About Me</a>
-      <a href="#projects" onclick="toggleMobileNav()" data-i18n="nav_projects" class="block py-1.5 px-2 rounded-lg hover:bg-[#f6f3ed] dark:hover:bg-[#25221e]">Projects</a>
-      <a href="#skills" onclick="toggleMobileNav()" data-i18n="nav_skills" class="block py-1.5 px-2 rounded-lg hover:bg-[#f6f3ed] dark:hover:bg-[#25221e]">Skills</a>
-      <a href="#education" onclick="toggleMobileNav()" data-i18n="nav_education" class="block py-1.5 px-2 rounded-lg hover:bg-[#f6f3ed] dark:hover:bg-[#25221e]">Education</a>
-      <a href="#gallery" onclick="toggleMobileNav()" data-i18n="nav_gallery" class="block py-1.5 px-2 rounded-lg hover:bg-[#f6f3ed] dark:hover:bg-[#25221e]">Gallery</a>
-      <a href="#contact" onclick="toggleMobileNav()" data-i18n="nav_contact" class="block py-1.5 px-2 rounded-lg hover:bg-[#f6f3ed] dark:hover:bg-[#25221e]">Contact</a>
-      <div class="pt-2 border-t border-[#e2dcd0] dark:border-[#2e2a25] flex items-center justify-between text-xs text-[#5b564f] dark:text-[#b8b0a4]">
-        <span data-i18n="visitors_label">Visitors</span>
-        <span id="visitorCounterMobile" class="font-bold tabular-nums text-[#191816] dark:text-[#f3efe6]">1,240</span>
-      </div>
+    <!-- Mobile Horizontal Section Strip -->
+    <div class="flex md:hidden items-center gap-4 overflow-x-auto border-t border-[#e5dfd3]/70 dark:border-[#2b2722]/70 px-4 py-2 text-xs font-medium text-[#5a544a] dark:text-[#b6afa2]">
+      <a href="#about" data-i18n="nav_about" class="shrink-0 hover:text-[#b88b3a] dark:hover:text-[#c89d4c]">About</a>
+      <a href="#projects" data-i18n="nav_projects" class="shrink-0 hover:text-[#b88b3a] dark:hover:text-[#c89d4c]">Projects</a>
+      <a href="#skills" data-i18n="nav_skills" class="shrink-0 hover:text-[#b88b3a] dark:hover:text-[#c89d4c]">Skills</a>
+      <a href="#gallery" data-i18n="nav_gallery" class="shrink-0 hover:text-[#b88b3a] dark:hover:text-[#c89d4c]">Gallery</a>
+      <a href="#education" data-i18n="nav_education" class="shrink-0 hover:text-[#b88b3a] dark:hover:text-[#c89d4c]">Education</a>
+      <a href="#contact" data-i18n="nav_contact" class="shrink-0 hover:text-[#b88b3a] dark:hover:text-[#c89d4c]">Contact</a>
+      <a href="#auth-portal" data-i18n="nav_portal" class="shrink-0 text-[#b88b3a] dark:text-[#c89d4c] font-semibold">Portal</a>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN CONTENT                                                          -->
-  <!-- ===================================================================== -->
-  <main id="top" class="relative overflow-hidden">
+  <main id="top">
+    <!-- 2. HERO SECTION (Opens immediately on load, no intro overlay) -->
+    <section class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
+      <!-- Softly Faded Watermark Behind Hero ("Hello, I am Shuvo") -->
+      <div
+        aria-hidden="true"
+        class="hero-watermark pointer-events-none absolute inset-x-0 top-10 sm:top-6 z-0 flex flex-col items-center justify-center text-center select-none"
+      >
+        <span class="text-[4.5rem] sm:text-[7.5rem] lg:text-[10.5rem] font-semibold italic text-[#191816] dark:text-[#f3efe6]">
+          Hello, I am Shuvo
+        </span>
+      </div>
 
-    <!-- Softly Faded Background Watermark ("Hello, I am Shuvo") -->
-    <div aria-hidden="true" class="hero-watermark absolute inset-x-0 top-12 z-0 flex flex-col items-center justify-center text-center px-4">
-      <span class="font-editorial italic text-[4.2rem] sm:text-[7.5rem] lg:text-[10.5rem] font-semibold leading-none tracking-tight text-[#191816] dark:text-[#f3efe6] whitespace-nowrap">
-        Hello, I am Shuvo
-      </span>
-      <span class="font-editorial text-[2rem] sm:text-[3.5rem] lg:text-[4.8rem] leading-none tracking-wide text-[#5b564f] dark:text-[#c7bfb2] mt-2">
-        Hello, I am Shuvo
-      </span>
-    </div>
+      <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <!-- Left Column: Editorial Introduction -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#e2dacb] dark:border-[#2e2a24] bg-[#fbf9f5]/85 dark:bg-[#181613]/85 px-3.5 py-1.5">
+              <span class="h-2 w-2 rounded-full bg-[#b88b3a] dark:bg-[#c89d4c]"></span>
+              <span data-i18n="hero_kicker" class="kicker-label text-[#8c6420] dark:text-[#dfb768]">
+                BANGLADESH · SOFTWARE · FIELD RESEARCH · TRAVEL
+              </span>
+            </div>
 
-    <!-- 3. ABOUT ME & HERO PORTRAIT SECTION -->
-    <!-- Note: No phone number, chat button, contact button, or social icons in header or hero -->
-    <section id="about" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-16 sm:pb-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Editorial Intro & About Me Column -->
-        <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 rounded-full border border-[#e2dcd0] dark:border-[#2e2a25] bg-[#fbf9f5]/90 dark:bg-[#1b1916]/90 px-4 py-1.5 kicker-label text-[#5b564f] dark:text-[#b8b0a4]">
-            <span data-i18n="hero_kicker">Developer • Field Researcher • Entrepreneur • Traveler</span>
+            <div class="space-y-2">
+              <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.03] text-[#191816] dark:text-[#f3efe6]">
+                Sahariya Islam <span class="italic font-medium text-[#b88b3a] dark:text-[#c89d4c]">Shuvo</span>
+              </h1>
+              <p data-i18n="hero_alt_names" class="text-sm font-medium tracking-wide text-[#6d665b] dark:text-[#9f9789]">
+                Sahariya islam · Sahariya islam shuvo
+              </p>
+            </div>
+
+            <p data-i18n="hero_bio" class="max-w-2xl text-base sm:text-lg leading-relaxed text-[#474239] dark:text-[#c8c1b4]">
+              Freelance software developer, field researcher, and survey investigator across Bangladesh—having traveled through <strong class="font-semibold text-[#191816] dark:text-[#f3efe6]">41 districts</strong>—and the creator behind <strong class="font-semibold text-[#b88b3a] dark:text-[#c89d4c]">Pure Mustard BD</strong> and <strong class="font-semibold text-[#b88b3a] dark:text-[#c89d4c]">Gen-Z Travels BD</strong>.
+            </p>
+
+            <!-- Action Buttons (No Download CV button, No Direct Message form) -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a
+                href="#projects"
+                class="inline-flex items-center gap-2 rounded-full bg-[#191816] dark:bg-[#f3efe6] px-6 py-3 text-sm font-semibold text-[#f7f5f0] dark:text-[#11100e] hover:bg-[#b88b3a] dark:hover:bg-[#c89d4c] dark:hover:text-[#11100e] transition-colors"
+              >
+                <span data-i18n="hero_cta_projects">Explore Projects</span>
+                <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
+              </a>
+
+              <a
+                href="https://wa.me/8801791996607"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-full border border-[#b88b3a] dark:border-[#c89d4c] bg-[#fbf9f5] dark:bg-[#181613] px-5 py-3 text-sm font-semibold text-[#8c6420] dark:text-[#dfb768] hover:bg-[#b88b3a] hover:text-white dark:hover:bg-[#c89d4c] dark:hover:text-[#11100e] transition-colors"
+              >
+                <i data-lucide="message-circle" class="h-4 w-4"></i>
+                <span data-i18n="hero_cta_whatsapp">WhatsApp</span>
+              </a>
+
+              <a
+                href="#contact"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[#dfd8ca] dark:border-[#2e2a24] px-4 py-3 text-sm font-medium text-[#5a544a] dark:text-[#b6afa2] hover:border-[#b88b3a] dark:hover:border-[#c89d4c] hover:text-[#191816] dark:hover:text-[#f3efe6] transition-colors"
+              >
+                <span data-i18n="hero_cta_contact">Contact Info</span>
+              </a>
+            </div>
+
+            <!-- Key Highlights Strip -->
+            <div class="grid grid-cols-3 gap-4 border-t border-[#e5dfd3] dark:border-[#2b2722] pt-6 max-w-xl">
+              <div>
+                <p class="font-editorial text-3xl sm:text-4xl font-semibold text-[#b88b3a] dark:text-[#c89d4c]">41</p>
+                <p data-i18n="stat_districts" class="mt-0.5 text-xs sm:text-sm text-[#5a544a] dark:text-[#b6afa2]">Districts Traveled</p>
+              </div>
+              <div>
+                <p class="font-editorial text-3xl sm:text-4xl font-semibold text-[#191816] dark:text-[#f3efe6]">02</p>
+                <p data-i18n="stat_ventures" class="mt-0.5 text-xs sm:text-sm text-[#5a544a] dark:text-[#b6afa2]">Signature Ventures</p>
+              </div>
+              <div>
+                <p id="visitorCountHero" class="font-editorial text-3xl sm:text-4xl font-semibold text-[#191816] dark:text-[#f3efe6]">1,248</p>
+                <p data-i18n="stat_visitors" class="mt-0.5 text-xs sm:text-sm text-[#5a544a] dark:text-[#b6afa2]">Total Visitors</p>
+              </div>
+            </div>
           </div>
 
-          <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.03] text-[#191816] dark:text-[#f3efe6]">
-            <span data-i18n="hero_intro">Sahariya Islam</span>
-            <span class="block italic font-semibold mt-1">Shuvo</span>
-          </h1>
-
-          <p data-i18n="about_p1" class="text-base sm:text-lg leading-relaxed text-[#5b564f] dark:text-[#c7bfb2] max-w-xl">
-            I am Sahariya Islam Shuvo, crafting thoughtful web applications, conducting ground-level field research, building practical ventures, and exploring new places across Bangladesh.
-          </p>
-
-          <p data-i18n="about_p2" class="text-sm sm:text-base leading-relaxed text-[#5b564f] dark:text-[#b8b0a4] max-w-xl">
-            My work bridges clean frontend interfaces with real-world observation—turning everyday field insights into clear digital tools and dependable community projects.
-          </p>
-
-          <div class="grid grid-cols-2 gap-4 pt-2 max-w-xl">
-            <div class="rounded-2xl border border-[#e2dcd0] dark:border-[#2e2a25] bg-[#fbf9f5] dark:bg-[#1b1916] p-4">
-              <div class="kicker-label text-[10px] text-[#5b564f] dark:text-[#a9a093]" data-i18n="metric_visitors">Total Visitors</div>
-              <div id="visitorCounterCard" class="mt-1 text-xl font-extrabold tabular-nums text-[#191816] dark:text-[#f3efe6]">1,240</div>
-            </div>
-            <div class="rounded-2xl border border-[#e2dcd0] dark:border-[#2e2a25] bg-[#fbf9f5] dark:bg-[#1b1916] p-4">
-              <div class="kicker-label text-[10px] text-[#5b564f] dark:text-[#a9a093]" data-i18n="metric_focus">Primary Focus</div>
-              <div class="mt-1 font-editorial text-xl font-semibold text-[#191816] dark:text-[#f3efe6]" data-i18n="metric_focus_val">Web & Field Research</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Prominent Blended Hero Portrait Frame -->
-        <div class="lg:col-span-6">
-          <div class="portrait-frame rounded-3xl border border-[#e2dcd0] dark:border-[#2e2a25] bg-[#fbf9f5]/85 dark:bg-[#1b1916]/85 p-6 sm:p-8 shadow-sm">
-            <div class="relative mx-auto w-full max-w-sm sm:max-w-md aspect-[4/4.4] flex items-center justify-center overflow-hidden rounded-2xl">
-              <canvas
-                id="heroPortraitCanvas"
-                aria-label="Sahariya Islam Shuvo Portrait"
-                class="portrait-blend-mask w-full h-full object-contain"
-              ></canvas>
+          <!-- Right Column: Large Prominent Portrait with Auto Background Removal / Blending -->
+          <div class="lg:col-span-5">
+            <div class="portrait-blend-wrap mx-auto aspect-[4/5] w-full max-w-md lg:max-w-none">
+              <!-- Canvas used for client-side edge-blending / background key-out when CORS permits -->
+              <canvas id="heroPortraitCanvas" class="hidden"></canvas>
               <img
                 id="heroPortraitImg"
-                src="https://placehold.co/640x720/f6f3ed/191816?text=Sahariya+Islam+Shuvo"
-                onerror="this.src='https://placehold.co/640x720/f6f3ed/5b564f?text=Shuvo'"
-                alt="Sahariya Islam Shuvo"
-                crossorigin="anonymous"
-                class="hidden"
+                src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85"
+                alt="Sahariya Islam Shuvo Portrait"
+                class="h-full w-full object-cover object-top"
               />
             </div>
-
-            <div class="mt-5 pt-4 border-t border-[#e2dcd0] dark:border-[#2e2a25] flex items-center justify-between gap-4">
-              <div>
-                <div class="kicker-label text-[10px] text-[#5b564f] dark:text-[#a9a093]" data-i18n="portrait_caption_k">Profile</div>
-                <div class="font-editorial text-2xl font-semibold">Sahariya Islam Shuvo</div>
-              </div>
-              <span class="text-xs font-semibold text-[#5b564f] dark:text-[#b8b0a4]" data-i18n="portrait_loc">Bangladesh</span>
-            </div>
+            <p class="mt-3 text-center text-xs tracking-wide text-[#6d665b] dark:text-[#9f9789]">
+              <span data-i18n="portrait_caption">Sahariya Islam Shuvo · Dhaka, Bangladesh</span>
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. MY PROJECTS SECTION -->
-    <section id="projects" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-t border-[#e2dcd0] dark:border-[#2e2a25]">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-        <div>
-          <span class="kicker-label text-[#5b564f] dark:text-[#a9a093]" data-i18n="projects_kicker">Selected Work</s
+    <!-- 3. ABOUT ME SECTION -->
+    <section id="about" class="border-t border-[#e5dfd3] dark:border-[#2b2722] py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-4 space-y-3">
+            <p data-i18n="about_kicker" class="kicker-label text-[#b88b3a] dark:text-[#c89d4c]">01 — ABOUT ME</p>
+            <h2 data-i18n="about_title" class="font-editorial text-4xl sm:text-5xl font-semibold leading-tight text-[#191816] dark:text-[#f3efe6]">
+              Grounded in data, shaped by the road.
+            </h2>
+          </div>
+          <div class="lg:col-span-8 space-y-5 text-base leading-relaxed text-[#474239] dark:text-[#c8c1b4]">
+            <p data-i18n="about_p1">
+              I am <strong>Sahariya Islam Shuvo</strong>, a freelance software developer, field researcher, and survey investigator working across urban and rural communities in Bangladesh. My work bridges practical web engineering with on-the-ground empirical observation.
+            </p>
+            <p data-i18n="about_p2">
+              Having traveled across <strong>41 districts of Bangladesh</strong>, I bring real geographic and cultural context to survey execution, data verification, and digital product building. Alongside client software and research assignments, I founded <strong>Pure Mustard BD</strong>—focused on authentic, unadulterated mustard oil—and <strong>Gen-Z Travels BD</strong>, built around youth-led exploration and travel storytelling.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MY PROJECTS SECTION (Dynamic + Editable from Admin Dashboard) -->
+    <section id="projects" class="border-t border-[#e5dfd3] dark:border-[#2b2722] py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div class="space-y-2">
+            <p data-i18n="projects_kicker" class="kicker-label text-[#b88b3a] dark:text-[#c89d4c]">02 — MY PROJECTS</p>
+            <h2 data-i18n="projects_title" class="font-editorial text-4xl sm:text-5xl font-semibold text-[#191816] dark:text-[#f3efe6]">
+              Selected Work & Ventures
+            </h2>
+          </div>
+          <p data-i18n="projects_subtitle" class="max-w-md text-sm text-[#5a544a] dark:text-[#b6afa2]">
+            Software tools, community ventures, and field survey systems developed by Sahariya Islam Shuvo.
+          </p>
+        </div>
+
+        <div id="projectsGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <!-- Populated dynamically via renderProjects() -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SKILLS SECTION -->
+    <section id="skills" class="border-t border-[#e5dfd3] dark:border-[#2b2722] py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="space-y-2 mb-10">
+          <p data-i18n="skills_kicker" class="kicker-label text-[#b88b3a] dark:text-[#c89d4c]">03 — SKILLS</p>
+          <h2 data-i18n="skills_title" class="font-editorial text-4xl sm:text-5xl font-semibold text-[#191816] 
