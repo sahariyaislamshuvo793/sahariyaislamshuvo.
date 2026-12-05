@@ -1,78 +1,437 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sahariya Islam Shuvo | Live</title>
+  <title>Sahariya Islam Shuvo — Web Developer</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js for Interactive 3D Geometric Sculptures -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts: Editorial Serif, Scientific Monospace & Handwritten Pencil Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F6F2',
+            paperDark: '#EFECE4',
+            ink: '#181817',
+            graphite: '#4E4D48',
+            brass: '#8C7A5B',
+            hairline: '#DCD7CC'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            mono: ['"Space Mono"', 'monospace'],
+            pencil: ['"Caveat"', 'cursive']
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, sans-serif;
-    }
+    /* Archival Paper & Fine Scientific Coordinate Grid */
     body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at top, #111827, #050505 70%);
-      color: #f9fafb;
-      padding: 20px;
+      background-color: #F7F6F2;
+      color: #181817;
+      background-image:
+        linear-gradient(to right, rgba(24, 24, 23, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 24, 23, 0.03) 1px, transparent 1px),
+        linear-gradient(to right, rgba(140, 122, 91, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(140, 122, 91, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+      overflow-x: hidden;
     }
-    .card {
-      max-width: 440px;
-      width: 100%;
-      padding: 36px 28px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(16px);
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 255, 200, 0.12);
+
+    /* Refined Pencil-Sketched Frame */
+    .pencil-frame {
+      border: 1px solid #181817;
+      border-radius: 255px 14px 225px 14px / 14px 225px 14px 255px;
+      box-shadow: 4px 4px 0px rgba(24, 24, 23, 0.06);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
     }
-    .badge {
+    .pencil-frame:hover {
+      transform: translateY(-3px);
+      box-shadow: 6px 8px 0px rgba(140, 122, 91, 0.18);
+    }
+
+    .gallery-card {
+      border: 1px solid #D5CFC2;
+      border-radius: 16px 4px 16px 4px / 4px 16px 4px 16px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(6px);
+      transition: all 0.25s ease;
+    }
+    .gallery-card:hover {
+      border-color: #8C7A5B;
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    /* Hand-Drawn Pencil Underline */
+    .pencil-underline {
+      position: relative;
       display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      color: #34d399;
-      background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.3);
-      margin-bottom: 18px;
     }
-    h1 {
-      font-size: 26px;
-      margin-bottom: 8px;
-      background: linear-gradient(90deg, #38bdf8, #34d399);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .pencil-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 100%;
+      height: 7px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 Q 55 2, 105 7 T 198 5' stroke='%238C7A5B' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
     }
-    p {
-      font-size: 14px;
-      color: #9ca3af;
-      line-height: 1.6;
-      margin-bottom: 24px;
+
+    /* Scientific Corner Registration Crosshairs */
+    .blueprint-crosshair {
+      position: relative;
     }
-    .domain {
-      font-family: monospace;
-      font-size: 15px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #38bdf8;
+    .blueprint-crosshair::before,
+    .blueprint-crosshair::after {
+      content: '+';
+      position: absolute;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: #8C7A5B;
+      line-height: 1;
+      pointer-events: none;
     }
+    .blueprint-crosshair::before { top: 8px; left: 10px; }
+    .blueprint-crosshair::after { bottom: 8px; right: 10px; }
+
+    /* Smooth SPA Page View Transition */
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F7F6F2; }
+    ::-webkit-scrollbar-thumb { background: #C7C0B2; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8C7A5B; }
   </style>
 </head>
-<body>
-  <div class="card">
-    <div class="badge">● SYSTEM ONLINE</div>
-    <h1>Sahariya Islam Shuvo</h1>
-    <p>Custom domain successfully connected & deployed on GitHub Pages.</p>
-    <div class="domain">sahariyaislamshuvo.xyz</div>
-  </div>
-</body>
-</html>
+<body class="font-serif antialiased min-h-screen flex flex-col justify-between selection:bg-brass/20 selection:text-ink">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR (3-LINE MENU + PAGE BREADCRUMB + AUTH CONTROLS)    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Left: 3-Line Menu Trigger + Brand Identity -->
+      <div class="flex items-center gap-3.5">
+        <button
+          id="openDrawerBtn"
+          aria-label="Open Navigation Drawer"
+          class="p-2.5 rounded-lg border border-ink/20 hover:border-ink bg-white/80 hover:bg-white transition flex flex-col justify-center items-center gap-1.5 group cursor-pointer"
+        >
+          <span class="w-5 h-[1.5px] bg-ink group-hover:w-6 transition-all"></span>
+          <span class="w-3.5 h-[1.5px] bg-brass group-hover:w-6 transition-all self-start"></span>
+          <span class="w-5 h-[1.5px] bg-ink group-hover:w-6 transition-all"></span>
+        </button>
+
+        <button onclick="navigateTo('profile')" class="text-left cursor-pointer group">
+          <span class="font-mono text-[10px] sm:text-xs tracking-[0.22em] uppercase text-ink font-bold block group-hover:text-brass transition">
+            SAHARIYA ISLAM SHUVO
+          </span>
+          <span class="font-pencil text-sm text-brass block -mt-1">
+            Web Developer // <span id="activePageLabel">My Profile</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Center Quick Desktop Nav Pills -->
+      <nav class="hidden md:flex items-center gap-1.5 bg-paperDark/80 p-1 rounded-full border border-hairline">
+        <button onclick="navigateTo('profile')" data-nav="profile" class="top-nav-pill px-3.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider transition cursor-pointer">
+          Profile
+        </button>
+        <button onclick="navigateTo('travel')" data-nav="travel" class="top-nav-pill px-3.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider transition cursor-pointer">
+          Travel
+        </button>
+        <button onclick="navigateTo('experience')" data-nav="experience" class="top-nav-pill px-3.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider transition cursor-pointer">
+          Experience
+        </button>
+        <button onclick="navigateTo('contact')" data-nav="contact" class="top-nav-pill px-3.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider transition cursor-pointer">
+          Details &amp; Contact
+        </button>
+      </nav>
+
+      <!-- Right: Sign Up / Log In Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Logged Out State -->
+        <div id="authHeaderLoggedOut" class="flex items-center gap-2">
+          <button
+            onclick="openAuthModal('login')"
+            class="font-mono text-[11px] uppercase tracking-wider px-3 py-1.5 border border-ink/25 rounded-full hover:border-ink hover:bg-white transition cursor-pointer"
+          >
+            Log In
+          </button>
+          <button
+            onclick="openAuthModal('signup')"
+            class="font-mono text-[11px] uppercase tracking-wider px-3.5 py-1.5 bg-ink text-paper rounded-full hover:bg-brass transition cursor-pointer shadow-xs"
+          >
+            Sign Up
+          </button>
+        </div>
+
+        <!-- Logged In State -->
+        <div id="authHeaderLoggedIn" class="hidden items-center gap-2">
+          <div class="hidden sm:flex flex-col text-right mr-1">
+            <span id="headerUserName" class="font-mono text-[11px] font-bold text-ink uppercase tracking-wider">Member</span>
+            <span class="font-pencil text-xs text-brass leading-none">Verified ID</span>
+          </div>
+          <button
+            onclick="openRegistryModal()"
+            title="View All Registered User IDs"
+            class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1.5 border border-brass/50 text-brass rounded-full hover:bg-brass hover:text-white transition cursor-pointer"
+          >
+            IDs (<span id="userCountBadge">1</span>)
+          </button>
+          <button
+            onclick="logoutUser()"
+            class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1.5 border border-red-900/25 text-red-900 rounded-full hover:bg-red-900 hover:text-white transition cursor-pointer"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 3-LINE SLIDE-OUT SIDE NAVIGATION DRAWER (SEPARATE PAGES)              -->
+  <!-- ===================================================================== -->
+  <div id="drawerBackdrop" class="fixed inset-0 bg-ink/45 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <aside
+    id="sideDrawer"
+    class="fixed top-0 left-0 h-full w-80 max-w-[86vw] bg-paper border-r border-ink/20 z-50 transform -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between p-6 shadow-2xl"
+  >
+    <div>
+      <!-- Drawer Top Header -->
+      <div class="flex items-center justify-between pb-5 border-b border-hairline">
+        <div>
+          <p class="font-mono text-[10px] tracking-[0.25em] uppercase text-brass">DIRECTORY // PAGES</p>
+          <h2 class="font-serif text-2xl font-semibold text-ink">Menu</h2>
+        </div>
+        <button
+          id="closeDrawerBtn"
+          aria-label="Close Navigation Drawer"
+          class="p-2 rounded-full border border-ink/20 hover:bg-ink hover:text-paper transition cursor-pointer"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Mini Portrait Card -->
+      <div class="my-5 p-3.5 gallery-card flex items-center gap-3.5">
+        <img
+          id="drawerAvatarImg"
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+          onerror="this.src='https://placehold.co/200x200/EFECE4/181817?text=S+I+S'"
+          alt="Sahariya Islam Shuvo"
+          class="w-12 h-12 rounded-full object-cover border border-brass"
+        />
+        <div>
+          <p class="font-serif text-lg font-semibold leading-tight text-ink">Sahariya Islam Shuvo</p>
+          <p class="font-pencil text-base text-brass leading-tight">Web Developer</p>
+        </div>
+      </div>
+
+      <!-- Separate Page Navigation Links (CV Completely Removed) -->
+      <nav class="space-y-2 mt-4">
+        <button
+          onclick="navigateTo('profile'); closeDrawer();"
+          data-drawer-nav="profile"
+          class="drawer-nav-item w-full text-left flex items-center justify-between px-4 py-3 rounded-xl transition cursor-pointer group"
+        >
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-brass">01</span>
+            <span class="font-serif text-xl group-hover:translate-x-1 transition-transform">My Profile</span>
+          </div>
+          <span class="font-pencil text-base text-graphite">Home &amp; 3D</span>
+        </button>
+
+        <button
+          onclick="navigateTo('travel'); closeDrawer();"
+          data-drawer-nav="travel"
+          class="drawer-nav-item w-full text-left flex items-center justify-between px-4 py-3 rounded-xl transition cursor-pointer group"
+        >
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-brass">02</span>
+            <span class="font-serif text-xl group-hover:translate-x-1 transition-transform">Travel Chronicles</span>
+          </div>
+          <span class="font-pencil text-base text-graphite">Destinations</span>
+        </button>
+
+        <button
+          onclick="navigateTo('experience'); closeDrawer();"
+          data-drawer-nav="experience"
+          class="drawer-nav-item w-full text-left flex items-center justify-between px-4 py-3 rounded-xl transition cursor-pointer group"
+        >
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-brass">03</span>
+            <span class="font-serif text-xl group-hover:translate-x-1 transition-transform">My Experience</span>
+          </div>
+          <span class="font-pencil text-base text-graphite">Work &amp; Stack</span>
+        </button>
+
+        <button
+          onclick="navigateTo('contact'); closeDrawer();"
+          data-drawer-nav="contact"
+          class="drawer-nav-item w-full text-left flex items-center justify-between px-4 py-3 rounded-xl transition cursor-pointer group"
+        >
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-brass">04</span>
+            <span class="font-serif text-xl group-hover:translate-x-1 transition-transform">My Details &amp; Contact</span>
+          </div>
+          <span class="font-pencil text-base text-graphite">Connect</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Drawer Bottom Actions -->
+    <div class="pt-4 border-t border-hairline space-y-2.5">
+      <button
+        onclick="closeDrawer(); openAuthModal('signup');"
+        class="w-full py-2.5 px-4 bg-ink text-paper font-mono text-xs uppercase tracking-widest rounded-xl hover:bg-brass transition cursor-pointer"
+      >
+        Sign Up / Log In
+      </button>
+      <button
+        onclick="closeDrawer(); openRegistryModal();"
+        class="w-full py-2 px-4 border border-ink/25 text-ink font-mono text-[11px] uppercase tracking-wider rounded-xl hover:bg-white transition cursor-pointer"
+      >
+        Inspect Registered IDs
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN MULTI-PAGE CONTAINER (EACH PAGE RENDERS INDEPENDENTLY)           -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-16">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 01: MY PROFILE (HOME + PORTRAIT + INTERACTIVE 3D MODEL)        -->
+    <!-- =================================================================== -->
+    <section id="page-profile" class="page-view active space-y-12">
+      <!-- Editorial Hero Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <p class="font-mono text-[11px] sm:text-xs tracking-[0.26em] uppercase text-graphite">
+          FOLIO EDITION 2026 — DHAKA, BANGLADESH // 23.8103° N, 90.4125° E
+        </p>
+
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-ink leading-[1.08]">
+          Sahariya Islam <span class="text-brass italic font-normal">&amp;</span> Shuvo
+        </h1>
+
+        <div class="pt-1">
+          <span class="font-pencil text-2xl sm:text-3xl text-brass pencil-underline">
+            Web Developer &amp; Interactive Interface Architect
+          </span>
+        </div>
+
+        <p class="font-serif text-lg sm:text-xl text-graphite leading-relaxed pt-3 max-w-2xl mx-auto">
+          Crafting refined, high-precision digital experiences that blend modern web engineering with timeless editorial aesthetics and scientific clarity.
+        </p>
+      </div>
+
+      <!-- Twin Editorial Spec Cards -->
+      <div class="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 border border-hairline bg-white/80 shadow-xs">
+        <div class="p-5 sm:p-6 border-b sm:border-b-0 sm:border-r border-hairline text-center blueprint-crosshair">
+          <span class="block font-mono text-[10px] tracking-[0.22em] uppercase text-graphite mb-1">
+            CORE PROFESSION
+          </span>
+          <span class="font-serif text-2xl text-ink">Web Developer</span>
+          <span class="block font-pencil text-base text-brass mt-0.5">Frontend &amp; Interactive Systems</span>
+        </div>
+        <div class="p-5 sm:p-6 text-center blueprint-crosshair">
+          <span class="block font-mono text-[10px] tracking-[0.22em] uppercase text-graphite mb-1">
+            DIRECT WHATSAPP
+          </span>
+          <a href="https://wa.me/8801791996607" target="_blank" rel="noopener" class="font-serif text-2xl text-ink hover:text-brass transition">
+            01791996607
+          </a>
+          <span class="block font-pencil text-base text-brass mt-0.5">Tap to message instantly</span>
+        </div>
+      </div>
+
+      <!-- Dual Showcase: Left = Profile Portrait Card | Right = Interactive 3D Model -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
+        <!-- Portrait Card -->
+        <div class="pencil-frame bg-white p-5 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-graphite">FIG 01 — PORTRAIT</span>
+              <label class="font-mono text-[11px] uppercase tracking-wider text-brass hover:text-ink underline underline-offset-4 cursor-pointer">
+                Change Photo
+                <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" />
+              </label>
+            </div>
+
+            <div class="relative overflow-hidden rounded-xl aspect-[4/4] bg-paperDark border border-hairline">
+              <img
+                id="mainProfileImg"
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85"
+                onerror="this.src='https://placehold.co/600x600/EFECE4/181817?text=Sahariya+Islam+Shuvo'"
+                alt="Sahariya Islam Shuvo — Web Developer"
+                class="w-full h-full object-cover transition duration-700 hover:scale-105"
+              />
+            </div>
+          </div>
+
+          <div class="pt-4 flex items-center justify-between">
+            <div>
+              <h2 class="font-serif text-2xl font-semibold text-ink">Sahariya Islam Shuvo</h2>
+              <p class="font-pencil text-lg text-brass">Creative Web Developer</p>
+            </div>
+            <button
+              onclick="navigateTo('contact')"
+              class="font-mono text-[11px] uppercase tracking-wider px-3.5 py-2 border border-ink/25 rounded-lg hover:bg-ink hover:text-paper transition cursor-pointer"
+            >
+              Details →
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Scientific Model Card -->
+        <div class="pencil-frame bg-white p-5 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-graphite">FIG 02 — 3D ARCHITECTURE</span>
+              <span class="font-pencil text-base text-brass">Drag or touch to rotate</span>
+            </div>
+
+            <div id="threeCanvasContainer" class="relative overflow-hidden rounded-xl aspect-[4/4] bg-[#F2EFE8] border border-hairline cursor-grab active:cursor-grabbing">
+              <!-- Three.js WebGL Canvas Renders Here -->
+              <div class="absol
