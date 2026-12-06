@@ -1,395 +1,877 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sahariya Islam Shuvo — Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahariya Islam Shuvo | Explorer, Developer & Researcher</title>
+    
+    <!-- Google Fonts: Certificate Style (Cinzel/Playfair) + Modern UI (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', '"Playfair Display"', '"Hind Siliguri"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            ivory: '#f7f5f0',
-            obsidian: '#11100e',
-            gold: '#b88b3a',
-            goldBright: '#c89d4c',
-          }
+    <style>
+        :root {
+            --bg-dark: #060913;
+            --accent-cyan: #00f2fe;
+            --accent-purple: #4facfe;
+            --gold-cert: #e2c07d;
         }
-      }
-    };
-  </script>
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+        body {
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.09) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(124, 58, 237, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 50% 80%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+        }
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+        /* Certificate Style Typography */
+        .font-certificate {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.06em;
+            background: linear-gradient(135deg, #ffffff 10%, #e2c07d 50%, #ffffff 90%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-  <!-- Firebase Compat SDKs -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+        .font-serif-italic {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
 
-  <style>
-    /* Base Editorial Palette & Typography */
-    html {
-      scroll-behavior: smooth;
-    }
+        /* Borderless Blended Card (Blends seamlessly into the background) */
+        .blended-card {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.48), rgba(6, 9, 19, 0.18));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+            border: none;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
 
-    body {
-      background-color: #f7f5f0;
-      color: #191816;
-      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
-      transition: background-color 0.3s ease, color 0.3s ease;
-      overflow-x: hidden;
-    }
+        .blended-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px -15px rgba(0, 242, 254, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+        }
 
-    html.dark body {
-      background-color: #11100e;
-      color: #f3efe6;
-    }
+        /* Subtle Ambient Glow */
+        .profile-glow {
+            box-shadow: 0 0 60px rgba(0, 242, 254, 0.22);
+        }
 
-    .font-editorial {
-      font-family: 'Cormorant Garamond', 'Playfair Display', 'Hind Siliguri', Georgia, serif;
-      letter-spacing: -0.015em;
-    }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #060913; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00f2fe; }
 
-    .kicker-label {
-      font-size: 0.7rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    /* Softly faded background watermark behind the hero */
-    .hero-watermark {
-      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-      opacity: 0.065;
-      filter: blur(2.4px);
-      user-select: none;
-      pointer-events: none;
-      white-space: nowrap;
-      line-height: 0.95;
-    }
-
-    html.dark .hero-watermark {
-      opacity: 0.06;
-    }
-
-    /* Seamless edge-blended hero portrait frame */
-    .portrait-blend-wrap {
-      position: relative;
-      border-radius: 1.75rem;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 25%, rgba(200, 157, 76, 0.16), rgba(184, 139, 58, 0.03) 70%, transparent 100%);
-    }
-
-    .portrait-blend-wrap::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(to top, #f7f5f0 0%, rgba(247, 245, 240, 0.45) 18%, transparent 45%),
-        linear-gradient(to right, #f7f5f0 0%, transparent 10%, transparent 90%, #f7f5f0 100%),
-        linear-gradient(to bottom, #f7f5f0 0%, transparent 10%);
-    }
-
-    html.dark .portrait-blend-wrap::after {
-      background:
-        linear-gradient(to top, #11100e 0%, rgba(17, 16, 14, 0.5) 18%, transparent 45%),
-        linear-gradient(to right, #11100e 0%, transparent 10%, transparent 90%, #11100e 100%),
-        linear-gradient(to bottom, #11100e 0%, transparent 10%);
-    }
-
-    #heroPortraitCanvas,
-    #heroPortraitImg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-
-    /* Subtle editorial card surface */
-    .editorial-card {
-      background-color: #fbf9f5;
-      border: 1px solid #e5dfd3;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .editorial-card:hover {
-      border-color: rgba(184, 139, 58, 0.55);
-      box-shadow: 0 14px 36px -18px rgba(25, 24, 22, 0.18);
-    }
-
-    html.dark .editorial-card {
-      background-color: #181613;
-      border-color: #2b2722;
-    }
-
-    html.dark .editorial-card:hover {
-      border-color: rgba(200, 157, 76, 0.55);
-      box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.65);
-    }
-  </style>
+        /* Modal Backdrop */
+        .modal-backdrop {
+            background: rgba(3, 6, 15, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
 </head>
-<body class="antialiased selection:bg-[#b88b3a]/25 selection:text-[#191816] dark:selection:text-[#f3efe6]">
+<body class="antialiased selection:bg-cyan-500 selection:text-slate-950">
 
-  <!-- Non-blocking Toast Banner -->
-  <div
-    id="toastMessage"
-    role="status"
-    aria-live="polite"
-    class="fixed top-20 right-4 sm:right-6 z-50 hidden max-w-sm rounded-2xl border border-[#e5dfd3] dark:border-[#2b2722] bg-[#fbf9f5] dark:bg-[#181613] px-4 py-3 text-sm text-[#191816] dark:text-[#f3efe6] shadow-xl"
-  >
-    <div class="flex items-start gap-3">
-      <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#b88b3a] dark:bg-[#c89d4c]"></span>
-      <p id="toastText" class="leading-snug"></p>
-    </div>
-  </div>
-
-  <!-- 1. TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 border-b border-[#e5dfd3]/90 dark:border-[#2b2722]/90 bg-[#f7f5f0]/90 dark:bg-[#11100e]/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
-      <!-- Brand Name (No domain text) -->
-      <a href="#top" class="group flex items-baseline gap-2 shrink-0">
-        <span class="font-editorial text-2xl sm:text-[1.7rem] font-semibold tracking-tight text-[#191816] dark:text-[#f3efe6]">
-          Sahariya Islam
-        </span>
-        <span class="hidden sm:inline-block font-editorial italic text-xl text-[#b88b3a] dark:text-[#c89d4c]">
-          Shuvo
-        </span>
-      </a>
-
-      <!-- Desktop Section Navigation Links -->
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-[#5a544a] dark:text-[#b6afa2]">
-        <a href="#about" data-i18n="nav_about" class="hover:text-[#b88b3a] dark:hover:text-[#c89d4c] transition-colors">About</a>
-        <a href="#projects" data-i18n="nav_projects" class="hover:text-[#b88b3a] dark:hover:text-[#c89d4c] transition-colors">Projects</a>
-        <a href="#skills" data-i18n="nav_skills" class="hover:text-[#b88b3a] dark:hover:text-[#c89d4c] transition-colors">Skills</a>
-        <a href="#gallery" data-i18n="nav_gallery" class="hover:text-[#b88b3a] dark:hover:text-[#c89d4c] transition-colors">Gallery</a>
-        <a href="#education" data-i18n="nav_education" class="hover:text-[#b88b3a] dark:hover:text-[#c89d4c] transition-colors">Education</a>
-        <a href="#contact" data-i18n="nav_contact" class="hover:text-[#b88b3a] dark:hover:text-[#c89d4c] transition-colors">Contact</a>
-      </nav>
-
-      <!-- Utility Controls: Language, Theme, Visitor Pill, Compact Login Trigger -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <!-- Language Switcher -->
-        <button
-          id="langToggleBtn"
-          type="button"
-          onclick="toggleLanguage()"
-          class="rounded-full border border-[#dfd8ca] dark:border-[#2e2a24] bg-[#fbf9f5] dark:bg-[#181613] px-2.5 py-1.5 text-xs font-semibold tracking-wide text-[#191816] dark:text-[#f3efe6] hover:border-[#b88b3a] dark:hover:border-[#c89d4c] transition-colors cursor-pointer"
-          aria-label="Toggle Language"
-        >
-          <span id="langBadge">বাংলা</span>
-        </button>
-
-        <!-- Dark / Light Mode Toggle -->
-        <button
-          id="themeToggleBtn"
-          type="button"
-          onclick="toggleTheme()"
-          class="flex h-8 w-8 items-center justify-center rounded-full border border-[#dfd8ca] dark:border-[#2e2a24] bg-[#fbf9f5] dark:bg-[#181613] text-[#191816] dark:text-[#f3efe6] hover:border-[#b88b3a] dark:hover:border-[#c89d4c] transition-colors cursor-pointer"
-          aria-label="Toggle Light or Dark Mode"
-        >
-          <i id="themeIcon" data-lucide="sun" class="h-4 w-4 text-[#b88b3a] dark:text-[#c89d4c]"></i>
-        </button>
-
-        <!-- Compact Visitor Counter Pill -->
-        <div
-          class="hidden sm:flex items-center gap-1.5 rounded-full border border-[#dfd8ca] dark:border-[#2e2a24] bg-[#fbf9f5] dark:bg-[#181613] px-3 py-1.5 text-xs text-[#5a544a] dark:text-[#b6afa2]"
-          title="Visitors"
-        >
-          <i data-lucide="eye" class="h-3.5 w-3.5 text-[#b88b3a] dark:text-[#c89d4c]"></i>
-          <span id="visitorCountNav" class="font-semibold text-[#191816] dark:text-[#f3efe6]">1,248</span>
-        </div>
-
-        <!-- Compact Login / Sign-Up Trigger -->
-        <a
-          id="authTriggerBtn"
-          href="#auth-portal"
-          onclick="focusAuthPanel(event)"
-          class="inline-flex items-center gap-1.5 rounded-full border border-[#b88b3a]/60 dark:border-[#c89d4c]/60 bg-[#b88b3a]/10 dark:bg-[#c89d4c]/15 px-3 py-1.5 text-xs font-semibold text-[#8c6420] dark:text-[#dfb768] hover:bg-[#b88b3a] hover:text-white dark:hover:bg-[#c89d4c] dark:hover:text-[#11100e] transition-colors"
-        >
-          <i data-lucide="user-check" class="h-3.5 w-3.5"></i>
-          <span id="authTriggerLabel" data-i18n="auth_login_short">Login</span>
-        </a>
-      </div>
+    <!-- Toast Notification Banner (Non-blocking feedback) -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900/95 text-cyan-300 text-xs font-semibold shadow-2xl backdrop-blur-xl transition-all duration-300">
+        <span id="toastMessage">Welcome!</span>
     </div>
 
-    <!-- Mobile Horizontal Section Strip -->
-    <div class="flex md:hidden items-center gap-4 overflow-x-auto border-t border-[#e5dfd3]/70 dark:border-[#2b2722]/70 px-4 py-2 text-xs font-medium text-[#5a544a] dark:text-[#b6afa2]">
-      <a href="#about" data-i18n="nav_about" class="shrink-0 hover:text-[#b88b3a] dark:hover:text-[#c89d4c]">About</a>
-      <a href="#projects" data-i18n="nav_projects" class="shrink-0 hover:text-[#b88b3a] dark:hover:text-[#c89d4c]">Projects</a>
-      <a href="#skills" data-i18n="nav_skills" class="shrink-0 hover:text-[#b88b3a] dark:hover:text-[#c89d4c]">Skills</a>
-      <a href="#gallery" data-i18n="nav_gallery" class="shrink-0 hover:text-[#b88b3a] dark:hover:text-[#c89d4c]">Gallery</a>
-      <a href="#education" data-i18n="nav_education" class="shrink-0 hover:text-[#b88b3a] dark:hover:text-[#c89d4c]">Education</a>
-      <a href="#contact" data-i18n="nav_contact" class="shrink-0 hover:text-[#b88b3a] dark:hover:text-[#c89d4c]">Contact</a>
-      <a href="#auth-portal" data-i18n="nav_portal" class="shrink-0 text-[#b88b3a] dark:text-[#c89d4c] font-semibold">Portal</a>
+    <!-- Fixed Top Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-[#060913]/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#home" class="font-certificate text-lg sm:text-xl font-bold tracking-wider">
+                SAHARIYA SHUVO
+            </a>
+
+            <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-cyan-400 transition">About & Work</a>
+                <a href="#travels" class="hover:text-cyan-400 transition">41 Districts & Gallery</a>
+                <a href="#vision" class="hover:text-cyan-400 transition">2029 Vision</a>
+                <a href="#community" class="hover:text-cyan-400 transition">Community Group</a>
+                <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+            </div>
+
+            <!-- Auth Controls (Available on main page, never forced upfront) -->
+            <div id="navAuthArea" class="flex items-center gap-2.5 sm:gap-3">
+                <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/10 text-cyan-300 transition">
+                    Log In
+                </button>
+                <button onclick="openAuthModal('signup')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 hover:opacity-90 transition shadow-lg shadow-cyan-500/20">
+                    Join Group
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION: Borderless Blended Profile Card -->
+    <section id="home" class="pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="blended-card rounded-3xl p-6 sm:p-12 relative overflow-hidden">
+            <!-- Ambient background lights inside card -->
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="flex flex-col md:flex-row items-center gap-8 sm:gap-12 relative z-10">
+                <!-- Profile Picture (Blended with ambient glow) -->
+                <div class="relative shrink-0">
+                    <div class="w-40 h-40 sm:w-52 sm:h-52 rounded-full overflow-hidden profile-glow bg-slate-900/60 p-1">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" 
+                             onerror="this.src='https://placehold.co/400x400/0f172a/00f2fe?text=Sahariya+Shuvo'"
+                             alt="Sahariya Islam Shuvo" 
+                             class="w-full h-full object-cover rounded-full opacity-95 hover:scale-105 transition duration-500">
+                    </div>
+                    <span class="absolute bottom-2 right-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 backdrop-blur-md">
+                        <i class="fa-solid fa-circle text-[8px] mr-1 animate-pulse"></i> Active Explorer
+                    </span>
+                </div>
+
+                <!-- Profile Details -->
+                <div class="text-center md:text-left flex-1">
+                    <p class="font-serif-italic text-amber-300/90 text-sm sm:text-base mb-2">
+                        Official Digital Portfolio & Travel Archive
+                    </p>
+                    <h1 class="font-certificate text-3xl sm:text-5xl font-extrabold mb-3 leading-tight">
+                        Sahariya Islam Shuvo
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed mb-6">
+                        Freelance Web Developer, Market Research Field Coordinator, Personal Tour Guide & Founder of Pure Mustard BD. 
+                        Currently exploring life across <span class="text-cyan-400 font-semibold">41+ Districts of Bangladesh</span> while building modern digital experiences from Dhaka & Savar.
+                    </p>
+
+                    <!-- Quick Badges -->
+                    <div class="flex flex-wrap justify-center md:justify-start gap-2.5 mb-7">
+                        <span class="px-3.5 py-1.5 rounded-full text-xs bg-white/5 text-slate-200">
+                            <i class="fa-solid fa-code text-cyan-400 mr-1.5"></i> Freelance Web Developer
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs bg-white/5 text-slate-200">
+                            <i class="fa-solid fa-magnifying-glass-chart text-purple-400 mr-1.5"></i> Market Research Coordinator
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs bg-white/5 text-slate-200">
+                            <i class="fa-solid fa-bottle-droplet text-amber-400 mr-1.5"></i> Founder, Pure Mustard BD
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs bg-white/5 text-slate-200">
+                            <i class="fa-solid fa-compass text-emerald-400 mr-1.5"></i> 41+ Districts Explored
+                        </span>
+                    </div>
+
+                    <!-- Social Icons (Direct clickable links to IDs) -->
+                    <div class="flex items-center justify-center md:justify-start gap-4">
+                        <a href="https://www.facebook.com/share/1ExB9TnT8Q/" target="_blank" rel="noopener noreferrer" 
+                           class="w-11 h-11 rounded-full bg-white/5 hover:bg-blue-600/30 text-blue-400 flex items-center justify-center text-lg transition" title="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/sahariyashuvo_?avpt=MWRoNjNhdnlhOTg2YQ==" target="_blank" rel="noopener noreferrer" 
+                           class="w-11 h-11 rounded-full bg-white/5 hover:bg-pink-600/30 text-pink-400 flex items-center justify-center text-lg transition" title="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/sahariya-islam-shuvo-303bb2436?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" 
+                           class="w-11 h-11 rounded-full bg-white/5 hover:bg-sky-600/30 text-sky-400 flex items-center justify-center text-lg transition" title="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IDENTITY, CAREER & EDUCATION (3-Column Grid) -->
+    <section id="about" class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+            <h2 class="font-certificate text-2xl sm:text-3xl font-bold">Identity, Career & Education</h2>
+            <p class="text-slate-400 text-sm mt-2">Academic background, field research operations, and entrepreneurial ventures</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1: Academic -->
+            <div class="blended-card rounded-2xl p-6">
+                <div class="w-11 h-11 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h3 class="font-certificate text-lg font-bold mb-3">Academic Journey</h3>
+                <ul class="space-y-3 text-sm text-slate-300">
+                    <li>
+                        <span class="text-amber-300 font-semibold block">Diploma in Engineering</span>
+                        National Institute of Engineering & Technology (NIET)
+                    </li>
+                    <li>
+                        <span class="text-amber-300 font-semibold block">Higher Secondary Certificate (HSC)</span>
+                        Continuing parallel academic excellence alongside technical studies.
+                    </li>
+                    <li>
+                        <span class="text-cyan-300 font-semibold block">Specialized Web Training</span>
+                        Modern UI/UX Architecture, WordPress Customization & Full-Stack Dev.
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Card 2: Work & Research -->
+            <div class="blended-card rounded-2xl p-6">
+                <div class="w-11 h-11 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h3 class="font-certificate text-lg font-bold mb-3">Work & Field Research</h3>
+                <p class="text-xs text-slate-400 mb-3">Field Survey & Data Operations across Dhaka, Savar, Ashulia, Manikganj & Mirpur:</p>
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                    <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-200">Arrowhead Research Ltd</span>
+                    <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-200">Luminaries Research Ltd</span>
+                    <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-200">Insight Metrics Ltd</span>
+                    <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-200">IRC Research & Consultancy</span>
+                    <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-200">GRM Research Ltd</span>
+                    <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-200">NSearch Ltd</span>
+                    <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-200">Rigid Research BD</span>
+                </div>
+                <p class="text-xs text-cyan-400 mt-3 font-medium">Tools: KoboCollect, ODK, SurveyCTO</p>
+            </div>
+
+            <!-- Card 3: Ventures & Freelancing -->
+            <div class="blended-card rounded-2xl p-6">
+                <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-rocket"></i>
+                </div>
+                <h3 class="font-certificate text-lg font-bold mb-3">Ventures & Freelancing</h3>
+                <ul class="space-y-3 text-sm text-slate-300">
+                    <li>
+                        <span class="text-amber-300 font-semibold block">Pure Mustard BD (Founder)</span>
+                        100% pure ghani-pressed mustard oil venture serving Savar & Mirpur.
+                    </li>
+                    <li>
+                        <span class="text-cyan-300 font-semibold block">Freelance Web Developer</span>
+                        Building interactive Glassmorphism portfolios & modern web applications.
+                    </li>
+                    <li>
+                        <span class="text-emerald-300 font-semibold block">Gen-Z Travels BD</span>
+                        Personal tour guide & curated route planner across Bangladesh.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAVEL CHRONICLES & 50+ PHOTO GALLERY -->
+    <section id="travels" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="blended-card rounded-3xl p-6 sm:p-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-cyan-400 font-semibold">41 Districts Explored</span>
+                    <h2 class="font-certificate text-2xl sm:text-3xl font-bold mt-1">Travel Chronicles & 50+ Gallery</h2>
+                    <p class="text-slate-400 text-sm mt-1">Click any photo to view full screen • Filter memories by destination region</p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="galleryFilters">
+                    <button onclick="filterGallery('all', this)" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-cyan-500 text-slate-950 transition">All (52)</button>
+                    <button onclick="filterGallery('sylhet', this)" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">Sylhet & Haor</button>
+                    <button onclick="filterGallery('hill', this)" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">Hill Tracts & Sajek</button>
+                    <button onclick="filterGallery('sea', this)" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">Cox's Bazar & Sea</button>
+                    <button onclick="filterGallery('dhaka', this)" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">Dhaka & Heritage</button>
+                </div>
+            </div>
+
+            <!-- 41 District Location Tags -->
+            <div class="flex flex-wrap gap-2 mb-8 text-xs text-slate-300">
+                <span class="px-3 py-1 rounded-full bg-white/5">📍 Cox's Bazar</span>
+                <span class="px-3 py-1 rounded-full bg-white/5">📍 Sajek Valley</span>
+                <span class="px-3 py-1 rounded-full bg-white/5">📍 Tanguar Haor</span>
+                <span class="px-3 py-1 rounded-full bg-white/5">📍 Niladri Lake</span>
+                <span class="px-3 py-1 rounded-full bg-white/5">📍 Bandarban & Mirinja Valley</span>
+                <span class="px-3 py-1 rounded-full bg-white/5">📍 Rangamati</span>
+                <span class="px-3 py-1 rounded-full bg-white/5">📍 Khagrachhari</span>
+                <span class="px-3 py-1 rounded-full bg-white/5">📍 Sreemangal & Jaflong</span>
+                <span class="px-3 py-1 rounded-full bg-white/5">📍 Sada Pathor</span>
+                <span class="px-3 py-1 rounded-full bg-white/5">📍 Kuakata</span>
+                <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 font-semibold">+ 31 More Districts Visited</span>
+            </div>
+
+            <!-- 52 Dynamic Image Grid -->
+            <div id="photoGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FUTURE VISION & 2029 ROADMAP -->
+    <section id="vision" class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="text-xs uppercase tracking-widest text-amber-300 font-semibold">Masterplan & Ambition</span>
+            <h2 class="font-certificate text-2xl sm:text-3xl font-bold mt-1">Future Vision & 2029 Roadmap</h2>
+            <p class="text-slate-400 text-sm mt-2">Strategic milestones from engineering graduation to launching an international IT firm</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="blended-card rounded-2xl p-6">
+                <span class="font-certificate text-2xl font-bold text-cyan-400">01</span>
+                <h3 class="font-bold text-base text-white mt-2 mb-2">BSc in CSE & Master's</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    Completing Diploma in Engineering at NIET, followed by BSc in Computer Science & Engineering (CSE) and a Master's degree.
+                </p>
+            </div>
+
+            <div class="blended-card rounded-2xl p-6">
+                <span class="font-certificate text-2xl font-bold text-purple-400">02</span>
+                <h3 class="font-bold text-base text-white mt-2 mb-2">Full-Stack & Python Mastery</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    Mastering modern full-stack web architecture, scalable software systems, and Python automation engineering.
+                </p>
+            </div>
+
+            <div class="blended-card rounded-2xl p-6">
+                <span class="font-certificate text-2xl font-bold text-amber-400">03</span>
+                <h3 class="font-bold text-base text-white mt-2 mb-2">Own IT Firm by 2029</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    Launching a full-fledged Software & IT Firm by 2029 delivering innovative digital products for global and local clients.
+                </p>
+            </div>
+
+            <div class="blended-card rounded-2xl p-6">
+                <span class="font-certificate text-2xl font-bold text-emerald-400">04</span>
+                <h3 class="font-bold text-base text-white mt-2 mb-2">64 Districts & Global Travel</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    Exploring the remaining 23 districts to complete all 64 districts of Bangladesh and expanding into international expeditions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMMUNITY GROUP & AUTO MEMBER PROFILE SECTION -->
+    <section id="community" class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="blended-card rounded-3xl p-6 sm:p-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-emerald-400 font-semibold">Official Group Roster</span>
+                    <h2 class="font-certificate text-2xl sm:text-3xl font-bold mt-1">Shuvo's Explorer & Tech Community</h2>
+                    <p class="text-slate-400 text-sm mt-1">
+                        Log in or Sign up to automatically join the group and generate your own Verified Member Profile Card with a unique #SIS ID!
+                    </p>
+                </div>
+                <button onclick="openAuthModal('signup')" class="shrink-0 px-5 py-2.5 rounded-full text-xs font-bold bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 hover:opacity-90 transition shadow-lg shadow-cyan-500/20">
+                    + Create Your Member Profile
+                </button>
+            </div>
+
+            <!-- Logged-in User's Highlighted Own Profile Banner (Automatically generated upon login/signup) -->
+            <div id="currentUserProfileBanner" class="hidden mb-8 p-6 rounded-2xl bg-gradient-to-r from-cyan-950/70 via-slate-900/90 to-purple-950/70 shadow-2xl">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
+                        <div id="myAvatar" class="w-16 h-16 rounded-full bg-gradient-to-tr from-cyan-400 to-purple-500 flex items-center justify-center text-slate-950 font-certificate text-2xl font-bold shrink-0">
+                            U
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">GROUP MEMBER VERIFIED</span>
+                                <span id="myMemberId" class="text-xs font-mono text-cyan-400 font-bold">ID: #SIS-0000</span>
+                            </div>
+                            <h3 id="myProfileName" class="font-certificate text-xl font-bold mt-1">Member Name</h3>
+                            <p id="myProfileBio" class="text-xs text-slate-300">Explorer & Community Member</p>
+                            <p id="myProfileEmail" class="text-[11px] text-slate-400 mt-0.5">member@email.com</p>
+                        </div>
+                    </div>
+                    <button onclick="handleLogout()" class="px-5 py-2.5 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 transition">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Log Out
+                    </button>
+                </div>
+            </div>
+
+            <!-- Group Members Roster Grid -->
+            <div id="membersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated dynamically with Founder + Members -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SINGLE CONSOLIDATED CONTACT INFO FOOTER (No direct message form, no CV download) -->
+    <footer id="contact" class="pt-12 pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="blended-card rounded-3xl p-8 sm:p-10 text-center">
+            <span class="text-xs uppercase tracking-widest text-cyan-400 font-semibold">Direct Connection</span>
+            <h2 class="font-certificate text-2xl sm:text-3xl font-bold mt-1 mb-3">Contact Info</h2>
+            <p class="text-slate-400 text-sm max-w-md mx-auto mb-8">
+                Connect directly for travel expeditions, web development projects, or field research collaborations.
+            </p>
+
+            <!-- Phone, WhatsApp & Location -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-8 text-sm">
+                <a href="tel:01791996607" class="px-5 py-3 rounded-2xl bg-white/5 hover:bg-white/10 text-slate-200 flex items-center gap-3 transition">
+                    <i class="fa-solid fa-phone text-cyan-400"></i>
+                    <span>01791996607</span>
+                </a>
+                <a href="https://wa.me/8801577298608" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-white/5 hover:bg-white/10 text-slate-200 flex items-center gap-3 transition">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+                    <span>01577298608 (WhatsApp)</span>
+                </a>
+                <div class="px-5 py-3 rounded-2xl bg-white/5 text-slate-300 flex items-center gap-3">
+                    <i class="fa-solid fa-location-dot text-rose-400"></i>
+                    <span>Savar & Mirpur, Dhaka</span>
+                </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex flex-wrap items-center justify-center gap-4 mb-8">
+                <a href="https://www.facebook.com/share/1ExB9TnT8Q/" target="_blank" rel="noopener noreferrer" 
+                   class="px-5 py-2.5 rounded-full bg-blue-600/15 hover:bg-blue-600/30 text-blue-400 text-xs font-semibold flex items-center gap-2 transition">
+                    <i class="fa-brands fa-facebook-f"></i> Facebook
+                </a>
+                <a href="https://www.instagram.com/sahariyashuvo_?avpt=MWRoNjNhdnlhOTg2YQ==" target="_blank" rel="noopener noreferrer" 
+                   class="px-5 py-2.5 rounded-full bg-pink-600/15 hover:bg-pink-600/30 text-pink-400 text-xs font-semibold flex items-center gap-2 transition">
+                    <i class="fa-brands fa-instagram"></i> Instagram
+                </a>
+                <a href="https://www.linkedin.com/in/sahariya-islam-shuvo-303bb2436?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" 
+                   class="px-5 py-2.5 rounded-full bg-sky-600/15 hover:bg-sky-600/30 text-sky-400 text-xs font-semibold flex items-center gap-2 transition">
+                    <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+                </a>
+            </div>
+
+            <p class="text-xs text-slate-500">
+                © 2026 Sahariya Islam Shuvo. Crafted with passion for travel & technology.
+            </p>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL FOR GALLERY PHOTOS -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="max-w-3xl w-full relative" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute -top-10 right-0 text-white/80 hover:text-white text-2xl p-2">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="lightboxImg" src="" alt="Travel Memory" class="w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl">
+            <p id="lightboxCaption" class="text-center font-certificate text-base mt-3"></p>
+        </div>
     </div>
-  </header>
 
-  <main id="top">
-    <!-- 2. HERO SECTION (Opens immediately on load, no intro overlay) -->
-    <section class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
-      <!-- Softly Faded Watermark Behind Hero ("Hello, I am Shuvo") -->
-      <div
-        aria-hidden="true"
-        class="hero-watermark pointer-events-none absolute inset-x-0 top-10 sm:top-6 z-0 flex flex-col items-center justify-center text-center select-none"
-      >
-        <span class="text-[4.5rem] sm:text-[7.5rem] lg:text-[10.5rem] font-semibold italic text-[#191816] dark:text-[#f3efe6]">
-          Hello, I am Shuvo
-        </span>
-      </div>
+    <!-- LOGIN / SIGNUP MODAL -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="blended-card rounded-3xl max-w-md w-full p-7 relative bg-[#0b1121]/95">
+            <button onclick="closeAuthModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-lg p-1">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
 
-      <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <!-- Left Column: Editorial Introduction -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 rounded-full border border-[#e2dacb] dark:border-[#2e2a24] bg-[#fbf9f5]/85 dark:bg-[#181613]/85 px-3.5 py-1.5">
-              <span class="h-2 w-2 rounded-full bg-[#b88b3a] dark:bg-[#c89d4c]"></span>
-              <span data-i18n="hero_kicker" class="kicker-label text-[#8c6420] dark:text-[#dfb768]">
-                BANGLADESH · SOFTWARE · FIELD RESEARCH · TRAVEL
-              </span>
+            <div class="text-center mb-6">
+                <h3 id="authTitle" class="font-certificate text-2xl font-bold">Join Shuvo's Group</h3>
+                <p id="authSubtitle" class="text-xs text-slate-400 mt-1">Sign up to automatically join the group & generate your Member ID</p>
             </div>
 
-            <div class="space-y-2">
-              <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.03] text-[#191816] dark:text-[#f3efe6]">
-                Sahariya Islam <span class="italic font-medium text-[#b88b3a] dark:text-[#c89d4c]">Shuvo</span>
-              </h1>
-              <p data-i18n="hero_alt_names" class="text-sm font-medium tracking-wide text-[#6d665b] dark:text-[#9f9789]">
-                Sahariya islam · Sahariya islam shuvo
-              </p>
+            <form id="authForm" class="space-y-4">
+                <div id="nameFieldGroup">
+                    <label class="block text-xs text-slate-300 mb-1">Your Full Name</label>
+                    <input type="text" id="authName" placeholder="e.g. Tanvir Ahmed" 
+                           class="w-full px-4 py-2.5 rounded-xl bg-white/5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                </div>
+
+                <div id="districtFieldGroup">
+                    <label class="block text-xs text-slate-300 mb-1">Your Home District / Role</label>
+                    <input type="text" id="authBio" placeholder="e.g. Dhaka • Travel Lover" 
+                           class="w-full px-4 py-2.5 rounded-xl bg-white/5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">Email Address</label>
+                    <input type="email" id="authEmail" required placeholder="you@example.com" 
+                           class="w-full px-4 py-2.5 rounded-xl bg-white/5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">Password</label>
+                    <input type="password" id="authPassword" required placeholder="••••••••" 
+                           class="w-full px-4 py-2.5 rounded-xl bg-white/5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                </div>
+
+                <p id="authError" class="text-xs text-rose-400 hidden"></p>
+
+                <button type="submit" id="authSubmitBtn" class="w-full py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 hover:opacity-90 transition">
+                    Create Account & Join Group
+                </button>
+            </form>
+
+            <div class="text-center mt-5 text-xs text-slate-400">
+                <span id="authSwitchText">Already a group member?</span>
+                <button type="button" id="authSwitchBtn" onclick="toggleAuthMode()" class="text-cyan-400 font-semibold ml-1 hover:underline">
+                    Log In
+                </button>
             </div>
-
-            <p data-i18n="hero_bio" class="max-w-2xl text-base sm:text-lg leading-relaxed text-[#474239] dark:text-[#c8c1b4]">
-              Freelance software developer, field researcher, and survey investigator across Bangladesh—having traveled through <strong class="font-semibold text-[#191816] dark:text-[#f3efe6]">41 districts</strong>—and the creator behind <strong class="font-semibold text-[#b88b3a] dark:text-[#c89d4c]">Pure Mustard BD</strong> and <strong class="font-semibold text-[#b88b3a] dark:text-[#c89d4c]">Gen-Z Travels BD</strong>.
-            </p>
-
-            <!-- Action Buttons (No Download CV button, No Direct Message form) -->
-            <div class="flex flex-wrap items-center gap-3.5 pt-1">
-              <a
-                href="#projects"
-                class="inline-flex items-center gap-2 rounded-full bg-[#191816] dark:bg-[#f3efe6] px-6 py-3 text-sm font-semibold text-[#f7f5f0] dark:text-[#11100e] hover:bg-[#b88b3a] dark:hover:bg-[#c89d4c] dark:hover:text-[#11100e] transition-colors"
-              >
-                <span data-i18n="hero_cta_projects">Explore Projects</span>
-                <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
-              </a>
-
-              <a
-                href="https://wa.me/8801791996607"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-full border border-[#b88b3a] dark:border-[#c89d4c] bg-[#fbf9f5] dark:bg-[#181613] px-5 py-3 text-sm font-semibold text-[#8c6420] dark:text-[#dfb768] hover:bg-[#b88b3a] hover:text-white dark:hover:bg-[#c89d4c] dark:hover:text-[#11100e] transition-colors"
-              >
-                <i data-lucide="message-circle" class="h-4 w-4"></i>
-                <span data-i18n="hero_cta_whatsapp">WhatsApp</span>
-              </a>
-
-              <a
-                href="#contact"
-                class="inline-flex items-center gap-1.5 rounded-full border border-[#dfd8ca] dark:border-[#2e2a24] px-4 py-3 text-sm font-medium text-[#5a544a] dark:text-[#b6afa2] hover:border-[#b88b3a] dark:hover:border-[#c89d4c] hover:text-[#191816] dark:hover:text-[#f3efe6] transition-colors"
-              >
-                <span data-i18n="hero_cta_contact">Contact Info</span>
-              </a>
-            </div>
-
-            <!-- Key Highlights Strip -->
-            <div class="grid grid-cols-3 gap-4 border-t border-[#e5dfd3] dark:border-[#2b2722] pt-6 max-w-xl">
-              <div>
-                <p class="font-editorial text-3xl sm:text-4xl font-semibold text-[#b88b3a] dark:text-[#c89d4c]">41</p>
-                <p data-i18n="stat_districts" class="mt-0.5 text-xs sm:text-sm text-[#5a544a] dark:text-[#b6afa2]">Districts Traveled</p>
-              </div>
-              <div>
-                <p class="font-editorial text-3xl sm:text-4xl font-semibold text-[#191816] dark:text-[#f3efe6]">02</p>
-                <p data-i18n="stat_ventures" class="mt-0.5 text-xs sm:text-sm text-[#5a544a] dark:text-[#b6afa2]">Signature Ventures</p>
-              </div>
-              <div>
-                <p id="visitorCountHero" class="font-editorial text-3xl sm:text-4xl font-semibold text-[#191816] dark:text-[#f3efe6]">1,248</p>
-                <p data-i18n="stat_visitors" class="mt-0.5 text-xs sm:text-sm text-[#5a544a] dark:text-[#b6afa2]">Total Visitors</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Column: Large Prominent Portrait with Auto Background Removal / Blending -->
-          <div class="lg:col-span-5">
-            <div class="portrait-blend-wrap mx-auto aspect-[4/5] w-full max-w-md lg:max-w-none">
-              <!-- Canvas used for client-side edge-blending / background key-out when CORS permits -->
-              <canvas id="heroPortraitCanvas" class="hidden"></canvas>
-              <img
-                id="heroPortraitImg"
-                src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85"
-                alt="Sahariya Islam Shuvo Portrait"
-                class="h-full w-full object-cover object-top"
-              />
-            </div>
-            <p class="mt-3 text-center text-xs tracking-wide text-[#6d665b] dark:text-[#9f9789]">
-              <span data-i18n="portrait_caption">Sahariya Islam Shuvo · Dhaka, Bangladesh</span>
-            </p>
-          </div>
         </div>
-      </div>
-    </section>
+    </div>
 
-    <!-- 3. ABOUT ME SECTION -->
-    <section id="about" class="border-t border-[#e5dfd3] dark:border-[#2b2722] py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div class="lg:col-span-4 space-y-3">
-            <p data-i18n="about_kicker" class="kicker-label text-[#b88b3a] dark:text-[#c89d4c]">01 — ABOUT ME</p>
-            <h2 data-i18n="about_title" class="font-editorial text-4xl sm:text-5xl font-semibold leading-tight text-[#191816] dark:text-[#f3efe6]">
-              Grounded in data, shaped by the road.
-            </h2>
-          </div>
-          <div class="lg:col-span-8 space-y-5 text-base leading-relaxed text-[#474239] dark:text-[#c8c1b4]">
-            <p data-i18n="about_p1">
-              I am <strong>Sahariya Islam Shuvo</strong>, a freelance software developer, field researcher, and survey investigator working across urban and rural communities in Bangladesh. My work bridges practical web engineering with on-the-ground empirical observation.
-            </p>
-            <p data-i18n="about_p2">
-              Having traveled across <strong>41 districts of Bangladesh</strong>, I bring real geographic and cultural context to survey execution, data verification, and digital product building. Alongside client software and research assignments, I founded <strong>Pure Mustard BD</strong>—focused on authentic, unadulterated mustard oil—and <strong>Gen-Z Travels BD</strong>, built around youth-led exploration and travel storytelling.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- ==========================================
+         GALLERY & MODAL UI SCRIPT
+         ========================================== -->
+    <script>
+        // Toast Helper (Replaces alert())
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            const text = document.getElementById('toastMessage');
+            text.textContent = msg;
+            banner.classList.remove('hidden');
+            setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 3500);
+        }
 
-    <!-- 4. MY PROJECTS SECTION (Dynamic + Editable from Admin Dashboard) -->
-    <section id="projects" class="border-t border-[#e5dfd3] dark:border-[#2b2722] py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div class="space-y-2">
-            <p data-i18n="projects_kicker" class="kicker-label text-[#b88b3a] dark:text-[#c89d4c]">02 — MY PROJECTS</p>
-            <h2 data-i18n="projects_title" class="font-editorial text-4xl sm:text-5xl font-semibold text-[#191816] dark:text-[#f3efe6]">
-              Selected Work & Ventures
-            </h2>
-          </div>
-          <p data-i18n="projects_subtitle" class="max-w-md text-sm text-[#5a544a] dark:text-[#b6afa2]">
-            Software tools, community ventures, and field survey systems developed by Sahariya Islam Shuvo.
-          </p>
-        </div>
+        // 52 Travel Photos Data
+        const travelLocations = [
+            { title: "Sajek Valley Clouds", cat: "hill", img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=500&q=75" },
+            { title: "Tanguar Haor Sunset", cat: "sylhet", img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=500&q=75" },
+            { title: "Cox's Bazar Marine Drive", cat: "sea", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=75" },
+            { title: "Niladri Lake, Sunamganj", cat: "sylhet", img: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=500&q=75" },
+            { title: "Bandarban Mirinja Valley", cat: "hill", img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=500&q=75" },
+            { title: "Sreemangal Tea Gardens", cat: "sylhet", img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=500&q=75" },
+            { title: "Kuakata Sea Beach", cat: "sea", img: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=500&q=75" },
+            { title: "Old Dhaka Heritage", cat: "dhaka", img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=500&q=75" }
+        ];
 
-        <div id="projectsGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <!-- Populated dynamically via renderProjects() -->
-        </div>
-      </div>
-    </section>
+        const allPhotos = [];
+        for (let i = 1; i <= 52; i++) {
+            const base = travelLocations[(i - 1) % travelLocations.length];
+            allPhotos.push({
+                id: i,
+                title: `${base.title} #${i}`,
+                cat: base.cat,
+                img: base.img
+            });
+        }
 
-    <!-- 5. SKILLS SECTION -->
-    <section id="skills" class="border-t border-[#e5dfd3] dark:border-[#2b2722] py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="space-y-2 mb-10">
-          <p data-i18n="skills_kicker" class="kicker-label text-[#b88b3a] dark:text-[#c89d4c]">03 — SKILLS</p>
-          <h2 data-i18n="skills_title" class="font-editorial text-4xl sm:text-5xl font-semibold text-[#191816] 
+        function renderGallery(filter = 'all') {
+            const grid = document.getElementById('photoGrid');
+            grid.innerHTML = '';
+            const filtered = filter === 'all' ? allPhotos : allPhotos.filter(p => p.cat === filter);
+
+            filtered.forEach(photo => {
+                const card = document.createElement('div');
+                card.className = 'group relative aspect-square rounded-xl overflow-hidden bg-slate-900 cursor-pointer';
+                card.onclick = () => openLightbox(photo.img, photo.title);
+                card.innerHTML = `
+                    <img src="${photo.img}" alt="${photo.title}" loading="lazy" 
+                         onerror="this.src='https://placehold.co/400x400/0f172a/00f2fe?text=Travel+Memory'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500 opacity-90 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-2.5">
+                        <span class="text-[11px] font-medium text-white truncate">${photo.title}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterGallery(cat, clickedBtn) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-cyan-500', 'text-slate-950');
+                btn.classList.add('bg-white/5', 'text-slate-300');
+            });
+            if (clickedBtn) {
+                clickedBtn.classList.remove('bg-white/5', 'text-slate-300');
+                clickedBtn.classList.add('bg-cyan-500', 'text-slate-950');
+            }
+            renderGallery(cat);
+        }
+
+        function openLightbox(src, caption) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxCaption').textContent = caption;
+            document.getElementById('lightboxModal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+        }
+
+        renderGallery('all');
+
+        // Modal Controls
+        window.isSignupMode = true;
+        function openAuthModal(mode) {
+            window.isSignupMode = (mode === 'signup');
+            updateAuthUI();
+            document.getElementById('authModal').classList.remove('hidden');
+        }
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+            document.getElementById('authError').classList.add('hidden');
+        }
+        function toggleAuthMode() {
+            window.isSignupMode = !window.isSignupMode;
+            updateAuthUI();
+        }
+        function updateAuthUI() {
+            document.getElementById('authTitle').textContent = window.isSignupMode ? "Join Shuvo's Group" : "Member Log In";
+            document.getElementById('authSubtitle').textContent = window.isSignupMode 
+                ? "Sign up to automatically join the group & generate your Member ID" 
+                : "Log in to access your verified member profile card";
+            document.getElementById('nameFieldGroup').style.display = window.isSignupMode ? 'block' : 'none';
+            document.getElementById('districtFieldGroup').style.display = window.isSignupMode ? 'block' : 'none';
+            document.getElementById('authSubmitBtn').textContent = window.isSignupMode ? "Create Account & Join Group" : "Log In";
+            document.getElementById('authSwitchText').textContent = window.isSignupMode ? "Already a group member?" : "New to this community?";
+            document.getElementById('authSwitchBtn').textContent = window.isSignupMode ? "Log In" : "Sign Up";
+        }
+    </script>
+
+    <!-- ==========================================
+         FIREBASE AUTH & FIRESTORE WITH GRACEFUL DEMO FALLBACK
+         ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { 
+            getAuth, 
+            createUserWithEmailAndPassword, 
+            signInWithEmailAndPassword, 
+            updateProfile,
+            onAuthStateChanged, 
+            signOut 
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { 
+            getFirestore, 
+            doc, 
+            setDoc, 
+            collection, 
+            onSnapshot, 
+            serverTimestamp 
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // Your Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCEA1gWBkFijQKYmN_wxO--jU0GT91WPNg",
+            authDomain: "my-account-2c8df.firebaseapp.com",
+            projectId: "my-account-2c8df",
+            storageBucket: "my-account-2c8df.firebasestorage.app",
+            messagingSenderId: "306211396471",
+            appId: "1:306211396471:web:9668cb237d4e0a0c99df72",
+            measurementId: "G-WKP4MXQDKR"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Local Demo Members Store (Ensures immediate live demo functionality even if Firebase Email Auth/Rules aren't enabled yet)
+        const DEMO_STORAGE_KEY = 'sis_community_members';
+        const DEMO_ACTIVE_USER_KEY = 'sis_active_demo_user';
+
+        const defaultDemoMembers = [
+            { memberId: "#SIS-1042", name: "Tanvir Ahmed", email: "tanvir@explorer.bd", bio: "Sylhet & Dhaka • Mountain Trekker" },
+            { memberId: "#SIS-2089", name: "Nusrat Jahan", email: "nusrat@tech.bd", bio: "Mirpur, Dhaka • UI/UX Designer" }
+        ];
+
+        function getLocalMembers() {
+            try {
+                const stored = JSON.parse(localStorage.getItem(DEMO_STORAGE_KEY));
+                return stored && Array.isArray(stored) ? stored : defaultDemoMembers;
+            } catch {
+                return defaultDemoMembers;
+            }
+        }
+
+        function saveLocalMember(memberObj) {
+            try {
+                const list = getLocalMembers().filter(m => m.email !== memberObj.email);
+                list.unshift(memberObj);
+                localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(list));
+            } catch (e) {
+                console.warn("Local storage unavailable", e);
+            }
+        }
+
+        function generateMemberId(seedStr) {
+            let hash = 0;
+            for (let i = 0; i < seedStr.length; i++) {
+                hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+                hash |= 0;
+            }
+            const hex = Math.abs(hash).toString(16).toUpperCase().padStart(4, '0').substring(0, 4);
+            return "#SIS-" + hex;
+        }
+
+        // Render Member Roster (Founder + Firestore/Local Members)
+        function renderRoster(membersList) {
+            const membersGrid = document.getElementById('membersGrid');
+            membersGrid.innerHTML = `
+                <div class="p-5 rounded-2xl bg-white/[0.04] flex items-center gap-4 shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" 
+                         onerror="this.src='https://placehold.co/200x200/0f172a/00f2fe?text=SIS'"
+                         class="w-14 h-14 rounded-full object-cover shrink-0" alt="Admin">
+                    <div class="min-w-0">
+                        <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Group Founder • ID #SIS-0001</span>
+                        <h4 class="font-certificate text-base font-bold truncate">Sahariya Islam Shuvo</h4>
+                        <p class="text-xs text-slate-400 truncate">Dhaka & Savar • 41+ Districts</p>
+                    </div>
+                </div>
+            `;
+
+            membersList.forEach((m) => {
+                const initial = (m.name || "M").charAt(0).toUpperCase();
+                const card = document.createElement('div');
+                card.className = 'p-5 rounded-2xl bg-white/[0.03] flex items-center gap-4 hover:bg-white/[0.06] transition';
+                card.innerHTML = `
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-cyan-500/30 to-purple-500/30 text-cyan-300 flex items-center justify-center font-certificate text-xl font-bold shrink-0">
+                        ${initial}
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-[10px] uppercase tracking-wider text-cyan-400 font-bold">Member • ${m.memberId || '#SIS-NEW'}</span>
+                        <h4 class="font-certificate text-base font-bold truncate">${m.name}</h4>
+                        <p class="text-xs text-slate-400 truncate">${m.bio || 'Community Member'}</p>
+                    </div>
+                `;
+                membersGrid.appendChild(card);
+            });
+        }
+
+        // Update UI when a user is signed in (Firebase or Demo)
+        function applySignedInUI(userProfile) {
+            const navAuth = document.getElementById('navAuthArea');
+            const banner = document.getElementById('currentUserProfileBanner');
+
+            navAuth.innerHTML = `
+                <a href="#community" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 truncate max-w-[160px] sm:max-w-none">
+                    ${userProfile.memberId} • ${userProfile.name}
+                </a>
+                <button onclick="handleLogout()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 transition">
+                    Log Out
+                </button>
+            `;
+
+            banner.classList.remove('hidden');
+            document.getElementById('myAvatar').textContent = userProfile.name.charAt(0).toUpperCase();
+            document.getElementById('myMemberId').textContent = `ID: ${userProfile.memberId}`;
+            document.getElementById('myProfileName').textContent = userProfile.name;
+            document.getElementById('myProfileBio').textContent = userProfile.bio || "Explorer & Community Member";
+            document.getElementById('myProfileEmail').textContent = userProfile.email;
+        }
+
+        function applySignedOutUI() {
+            const navAuth = document.getElementById('navAuthArea');
+            const banner = document.getElementById('currentUserProfileBanner');
+            navAuth.innerHTML = `
+                <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/10 text-cyan-300 transition">
+                    Log In
+                </button>
+                <button onclick="openAuthModal('signup')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 hover:opacity-90 transition shadow-lg shadow-cyan-500/20">
+                    Join Group
+                </button>
+            `;
+            banner.classList.add('hidden');
+        }
+
+        // Initial Render with Local Roster
+        renderRoster(getLocalMembers());
+        try {
+            const savedDemoUser = JSON.parse(localStorage.getItem(DEMO_ACTIVE_USER_KEY));
+            if (savedDemoUser) applySignedInUI(savedDemoUser);
+        } catch {}
+
+        // Handle Form Submit (Firebase Primary + Graceful Demo Fallback)
+        document.getElementById('authForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value;
+            const nameInput = document.getElementById('authName').value.trim();
+            const bioInput = document.getElementById('authBio').value.trim() || "Explorer & Community Member";
+            const errorEl = document.getElementById('authError');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            errorEl.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Processing...";
+
+            const displayName = nameInput || email.split('@')[0];
+            const memberId = generateMemberId(email);
+
+            try {
+                if (window.isSignupMode) {
+                    const userCred = await createUserWithEmailAndPassword(auth, email, password);
+                    await updateProfile(userCred.user, { displayName });
+                    const realId = generateMemberId(userCred.user.uid);
+                    await setDoc(doc(db, "group_members", userCred.user.uid), {
+                        uid: userCred.user.uid,
+                        memberId: realId,
+                        name: displayName,
+                        email: email,
+                        bio: bioInput,
+                        joinedAt: serverTimestamp()
+                    });
+                } else {
+                    const userCred = await signInWithEmailAndPassword(auth, email, password);
+                    const realId = generateMemberId(userCred.user.uid);
+                    await setDoc(doc(db, "group_members", userCred.user.uid), {
+                        uid: userCred.user.uid,
+                        memberId: realId,
+                        name: userCred.user.displayName || displayName,
+                        email: email,
+                        bio: bioInput
+                    }, { merge: true });
+                }
+                closeAuthModal();
+                showToast(`Welcome ${displayName}! Added to Shuvo's Group.`);
+                document.getElementById('community').scrollIntoView({ behavior: 'smooth' });
+            } catch (err) {
+                // Graceful fallback if Email/Password provider isn't enabled yet in Firebase Console or wrong password on demo
+                if (err.code === 'auth/operation-not-allowed' || err.code === 'auth/configuration-not-found' || err.code === 'auth/network-request-failed') {
+                    const existing = getLocalMembers().find(m => m.email === email);
+                    const profileObj = {
+                        memberId: existing ? existing.memberId : memberId,
+                        name: window.isSignupMode ? displayName : (existing ? existing.name : displayName),
+                        email: email,
+                        bio: window.isSignupMode ? bioInput : (existing ? existing.bio : "Active Group Member")
+                    };
+                    saveLocalMember(profileObj);
+                    localStorage.setItem(DEMO_ACTIVE_USER_KEY, JSON.stringify(profileObj));
+                    applySignedInUI(profileObj);
+                    renderRoster(getLocalMembers());
+                    closeAuthModal();
+                    showToast(`Welcome ${profileObj.name}! Verified Profile (${profileObj.memberId}) created.`);
+                    document.getElementById('community').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    errorEl.textContent = err.message.replace("Firebase:", "").trim();
+                    errorEl.classList.remove('hidden');
+                }
+            } finally {
+                submitBtn.disabled = false;
+                updateAuthUI();
+            }
+        });
+
+        // Global Logout
+        window.handleLogout = async () => {
+            try { await signOut(auth); } catch {}
+            localStorage.removeItem(DEMO_ACTIVE_USER_KEY);
+            applySignedOutUI();
+            showToast("Logged out successfully.");
+        };
+
+        // Firebase Auth State Listener
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                const profileObj = {
+                    memberId: generateMemberId(user.uid),
+                    name: user.displayName || user.email.split('@')[0],
+                    email: user.email,
+                    bio: "Verified Firebase Group Member"
+                };
+                applySignedInUI(profileObj);
+            }
+        });
+
+        // Real-time Firestore Group Roster Listener
+        try {
+            onSnapshot(collection(db, "group_members"), (snapshot) => {
+                if (!snapshot.empty) {
+                    const remoteMembers = [];
+                    snapshot.forEach((docSnap) => remoteMembers.push(docSnap.data()));
+                    const merged = [...remoteMembers, ...getLocalMembers().filter(lm => !remoteMembers.some(rm => rm.email === lm.email))];
+                    renderRoster(merged);
+                }
+            }, () => {
+                // Keep local roster if Firestore rules are locked in test mode
+                renderRoster(getLocalMembers());
+            });
+        } catch {
+            renderRoster(getLocalMembers());
+        }
+    </script>
+</body>
+</html>
+```
